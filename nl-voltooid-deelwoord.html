@@ -55,7 +55,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:20px 0}
 <a href="index.html" style="display:block;padding:12px 16px;font:700 17px system-ui,sans-serif;text-decoration:none;color:#2f6fed">← Menu</a>
 <header>
   <h1>Het voltooid deelwoord</h1>
-  <p>Interro VTT – le passé composé · pages 71-73 · jeudi 19 novembre</p>
 </header>
 <div class="wrap">
   <details class="rules">
@@ -67,7 +66,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin:20px 0}
       <li><b>Particule séparable</b> : particule + ge + radical + t/d.
         <span class="ex"><code>opruimen → opgeruimd</code> <code>klaarmaken → klaargemaakt</code></span></li>
       <li><b>Préfixes BE, GE, ER, HER, ONT, VER → pas de GE.</b>
-        <span class="ex"><code>gebeuren → gebeurd</code> <code>herkennen → herkend</code> — mais <code>bellen → gebeld</code> (BE n'est pas un préfixe)</span></li>
+        <span class="ex"><code>gebeuren → gebeurd</code> <code>herkennen → herkend</code> <code>erkennen → erkend</code> — mais <code>bellen → gebeld</code> (BE n'est pas un préfixe)</span></li>
       <li><b>-ven / -zen</b> : v → f et z → s pour le radical, mais on ajoute quand même <b>D</b>.
         <span class="ex"><code>reizen → gereisd</code> <code>leven → geleefd</code></span></li>
       <li><b>Verbes irréguliers</b> : à apprendre par cœur (voir marque-page). Le participe passé est <b>invariable</b> en néerlandais.</li>
@@ -145,6 +144,7 @@ const L = {};
   D('beantwoorden', 'beantwoord', { pre: 'be' }),
   D('verhuizen', 'verhuis', { pre: 'ver', vz: 'z' }),
   D('herkennen', 'herken', { pre: 'her' }),
+  D('erkennen', 'erken', { pre: 'er' }),
   D('gebeuren', 'gebeur', { pre: 'ge' }),
   D('ontdekken', 'ontdek', { pre: 'ont' }),
   D('bestellen', 'bestel', { pre: 'be' }),
@@ -187,7 +187,7 @@ const LISTS = {
   stem: K('spelen maken wandelen fietsen luisteren reizen leven opruimen chatten antwoorden werken wonen opbellen verhuizen uitnodigen inpakken'),
   td: K('werken spelen dansen surfen wandelen luisteren fietsen maken wonen hopen poetsen leven reizen kruisen chatten antwoorden koken leren'),
   regular: K('dansen surfen werken spelen wandelen fietsen luisteren maken koken wonen leren winkelen regenen chatten antwoorden voetballen poetsen hopen amuseren tellen praten wachten huilen bouwen tekenen oefenen douchen sturen horen stoppen pakken leggen zetten vragen parkeren trainen sporten dromen groeten plannen'),
-  prefix: K('beantwoorden verhuizen herkennen gebeuren ontdekken bestellen vertellen herhalen betalen bedanken gebruiken ontmoeten verbeteren herinneren verwarmen bellen'),
+  prefix: K('beantwoorden verhuizen herkennen erkennen gebeuren ontdekken bestellen vertellen herhalen betalen bedanken gebruiken ontmoeten verbeteren herinneren verwarmen bellen'),
   sep: K('opruimen klaarmaken opbellen uitnodigen inpakken meespelen invullen uitleggen opletten afwerken aanzetten meewerken uitpakken klaarzetten opwarmen afspelen uitzetten aanmaken afmaken inschakelen uitschakelen terugbellen doorsturen bijwerken aanvullen uitprinten inrichten aanpassen uitbreiden meedelen terugbetalen opzetten'),
   vz: K('reizen leven verhuizen geloven beloven kruisen surfen meereizen meeleven'),
   table: K('leren ontdekken inpakken reizen werken herhalen uitnodigen leven kloppen koken'),
@@ -201,6 +201,7 @@ const SENTENCES = [
   ['Zij zijn samen naar Spanje ___ (reizen).', 'reizen'],
   ['De juf heeft mijn vraag ___ (beantwoorden).', 'beantwoorden'],
   ['Wat is er ___? (gebeuren)', 'gebeuren'],
+  ['Hij heeft zijn fout ___ (erkennen).', 'erkennen'],
   ['Hij heeft vroeger in Brugge ___ (wonen).', 'wonen'],
   ['Wij hebben de hele middag ___ (winkelen).', 'winkelen'],
   ['Ik heb mijn huiswerk ___ (maken).', 'maken'],

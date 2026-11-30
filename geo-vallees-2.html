@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Géo – Mes 5 pièges (vallées) · Yassin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --ink:#1f2430; --muted:#5d6473; --card:#fff; --line:#e3ded2;
+  --def:#2f6fd6; --def-bg:#e8f0fd;      /* bleu = définitions */
+  --ex:#1f9a5b; --ex-bg:#e5f6ec;        /* vert = exemples / lieux */
+  --cause:#e07a12; --cause-bg:#fdf0e1;  /* orange = causes */
+  --cons:#d3344a; --cons-bg:#fce8eb;    /* rouge = conséquences / dangers */
+  --sol:#7b4fc9; --sol-bg:#f0eafb;      /* violet = solutions / actions de l'homme */
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{background:#1d3557;color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:1.35rem;line-height:1.25}
+header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px;background:#1d3557;overflow-x:auto}
+nav button{flex:1 0 auto;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;font-size:.92rem;background:#2c4a72;color:#cfe0ff;cursor:pointer}
+nav button.on{background:#ffd166;color:#1d3557}
+main{max-width:980px;margin:0 auto;padding:14px}
+section.view{display:none} section.view.on{display:block}
+h2{font-size:1.25rem;margin:22px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.c-def{background:var(--def-bg);color:var(--def)} .c-ex{background:var(--ex-bg);color:var(--ex)}
+.c-cause{background:var(--cause-bg);color:var(--cause)} .c-cons{background:var(--cons-bg);color:var(--cons)}
+.c-sol{background:var(--sol-bg);color:var(--sol)}
+.tip{background:#fff8dc;border:2px dashed #e6c35c;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+
+/* ---- carte mentale ---- */
+.map{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 18px;margin:0 0 22px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.map .num{font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.center{display:block;width:fit-content;max-width:100%;margin:6px auto 16px;background:#1d3557;color:#fff;font-weight:800;font-size:1.1rem;padding:10px 20px;border-radius:999px;text-align:center;position:relative}
+.center small{display:block;font-weight:600;font-size:.8rem;opacity:.8}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;position:relative}
+.br{border-radius:16px;padding:10px 12px;border:2px solid;position:relative}
+.br h3{margin:0 0 6px;font-size:1rem;display:flex;align-items:center;gap:6px}
+.br ul{margin:0;padding-left:18px} .br li{margin:3px 0}
+.br.def{border-color:var(--def);background:var(--def-bg)} .br.def h3{color:var(--def)}
+.br.ex{border-color:var(--ex);background:var(--ex-bg)} .br.ex h3{color:var(--ex)}
+.br.cause{border-color:var(--cause);background:var(--cause-bg)} .br.cause h3{color:var(--cause)}
+.br.cons{border-color:var(--cons);background:var(--cons-bg)} .br.cons h3{color:var(--cons)}
+.br.sol{border-color:var(--sol);background:var(--sol-bg)} .br.sol h3{color:var(--sol)}
+b.k{background:#fff;border-radius:6px;padding:0 4px}
+.link{margin-top:12px;font-size:.92rem;background:#eef3f8;border-left:5px solid #1d3557;border-radius:8px;padding:8px 10px}
+.link::before{content:"🔗 Lien : ";font-weight:800}
+
+/* chaîne cause → conséquence */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.chain span{border-radius:12px;padding:6px 10px;font-weight:700;font-size:.92rem}
+.chain i{font-style:normal;font-weight:800;color:var(--muted)}
+
+/* schéma */
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0}
+svg text{font-family:Nunito,sans-serif}
+
+/* corrections */
+.fix{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.fix .pg{display:inline-block;background:#1d3557;color:#fff;border-radius:8px;padding:1px 8px;font-weight:800;font-size:.82rem;margin-right:6px}
+.fix .q{font-weight:800}
+.fix .was{color:var(--cons);margin:6px 0 2px}
+.fix .was::before{content:"✗ Il a écrit : ";font-weight:800}
+.fix .good{color:var(--ex);margin:2px 0}
+.fix .good::before{content:"✓ À retenir : ";font-weight:800}
+.fix .ok{color:var(--def)}
+.fix .ok::before{content:"👍 ";}
+
+/* exercices */
+.ex-block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0}
+.ex-block h3{margin:0 0 4px;font-size:1.05rem}
+.type{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.t-th{background:var(--def-bg);color:var(--def)} .t-pr{background:var(--cause-bg);color:var(--cause)} .t-li{background:var(--sol-bg);color:var(--sol)}
+.qa{border-top:1px dashed var(--line);padding:10px 0 6px}
+.qa:first-of-type{border-top:0}
+.qa .qn{font-weight:700}
+.qa label.done{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);margin-right:10px;cursor:pointer}
+button.gshow,.qa button.show{border:0;background:#1d3557;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;margin-top:6px}
+.ans{display:none;background:var(--ex-bg);border-left:5px solid var(--ex);border-radius:10px;padding:8px 10px;margin-top:8px}
+.ans.on{display:block}
+.progress{position:sticky;top:60px;z-index:4;background:var(--bg);padding:6px 0}
+.bar{height:12px;border-radius:999px;background:#e5e0d3;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,#1f9a5b,#ffd166);width:0;transition:width .3s}
+.progress small{font-weight:700;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+table.mini td,table.mini th{border:1px solid var(--line);padding:5px 7px;text-align:left}
+table.mini th{background:#f2efe6}
+.check li{margin:6px 0}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.s4{border-radius:16px;padding:12px;border:2px solid;display:flex;flex-direction:column;gap:4px}
+.s4 b{font-size:1.05rem}.s4 span{font-size:.95rem}
+.sn{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.s1{border-color:var(--def);background:var(--def-bg)}.s1 .sn{background:var(--def)}
+.s2{border-color:var(--sol);background:var(--sol-bg)}.s2 .sn{background:var(--sol)}
+.s3{border-color:var(--cause);background:var(--cause-bg)}.s3 .sn{background:var(--cause)}
+.s4b{border-color:var(--ex);background:var(--ex-bg)}.s4b .sn{background:var(--ex)}
+.stepbox{border-left:6px solid;border-radius:10px;padding:6px 10px;margin:8px 0;background:#fafafa}
+.stepbox label{display:block;font-weight:800;font-size:.9rem}
+.stepbox textarea{width:100%;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:4px}
+.s1b{border-color:var(--def)}.s2b{border-color:var(--sol)}.s3b{border-color:var(--cause)}.s4bb,.stepbox.s4b{border-color:var(--ex);background:#fafafa}
+.parts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.parts a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:.85rem;padding:7px 10px;border-radius:10px;background:#2c4a72;color:#cfe0ff}.parts a.on{background:#fff;color:#1d3557}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+/* --- page 2 --- */
+.rule{background:#fff;border:2px solid #1d3557;border-radius:16px;padding:10px 14px;margin:10px 0}
+.rule h4{margin:0 0 6px;color:#1d3557;font-size:1.02rem}
+.it{border-top:1px dashed var(--line);padding:10px 0 8px}
+.it:first-of-type{border-top:0}
+.it .qn{font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:2px solid #c9d3e3;background:#fff;border-radius:12px;padding:7px 12px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;color:var(--ink)}
+.opts button.good{background:var(--ex-bg);border-color:var(--ex);color:var(--ex)}
+.opts button.bad{background:var(--cons-bg);border-color:var(--cons);color:var(--cons);text-decoration:line-through}
+.fb{display:none;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.95rem}
+.fb.on{display:block}.fb.ok{background:var(--ex-bg);border-left:5px solid var(--ex)}.fb.ko{background:var(--cons-bg);border-left:5px solid var(--cons)}
+.num input{font:inherit;font-size:1rem;width:130px;padding:6px 8px;border:2px solid #c9d3e3;border-radius:10px}
+.num button,.op button.show{border:0;background:#1d3557;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;margin-left:6px}
+.op textarea{width:100%;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:4px}
+.score{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.score div{flex:1 1 140px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center}
+.score b{display:block;font-size:1.4rem}
+.timer{display:flex;align-items:center;gap:10px;background:#1d3557;color:#fff;border-radius:14px;padding:8px 12px;margin:8px 0}
+.timer b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.timer button{border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;background:#ffd166;color:#1d3557;cursor:pointer}
+.mark{background:#ffe680;border-radius:4px;padding:0 3px;font-weight:700}
+@media print{nav,.progress{display:none} section.view{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 Entraînement 2 · Mes 5 pièges</h1>
+  <p>Géographie 2<sup>e</sup> · Les vallées (p. 19 → 26) · Après mon test du 30 novembre</p>
+  <div class="parts"><a href="geo-relief.html">Partie 1 · Le relief</a><a href="geo-vallees.html">Partie 2 · Les vallées</a><a class="on" href="geo-vallees-2.html">🎯 Mes 5 pièges</a></div>
+</header>
+<nav>
+  <button data-v="bilan" class="on">📋 Mon test</button>
+  <button data-v="p1">1️⃣ Les mots</button>
+  <button data-v="p2">2️⃣ La carte</button>
+  <button data-v="p3">3️⃣ Les calculs</button>
+  <button data-v="p4">4️⃣ Le graphique</button>
+  <button data-v="p5">5️⃣ Tout répondre</button>
+  <button data-v="defi">⏱️ Défi final</button>
+</nav>
+<main>
+<div class="progress"><small id="ptxt"></small><div class="bar"><div id="pbar"></div></div></div>
+
+<section class="view on" id="bilan">
+  <h2>📋 Mon test : environ 26 / 40</h2>
+  <div class="score">
+    <div>Partie A · Théorie<b style="color:var(--ex)">11 / 14</b></div>
+    <div>Partie B · Pratique<b style="color:var(--cons)">9,5 / 19</b></div>
+    <div>Partie C · Réflexion<b style="color:var(--ex)">5,5 / 7</b></div>
+  </div>
+  <div class="fix"><span class="q">👍 Bravo !</span><div class="ok">Le schéma de la vallée est parfait (6/6), le vrai ou faux aussi (4/4), les fleuves, les pays voisins et la Senne sont justes. Ta réponse à la question 12 est bien organisée.</div></div>
+  <h2>Où j'ai perdu des points ? Mes 5 pièges</h2>
+  <div class="fix"><span class="pg">1</span><span class="q">Les mots qui se ressemblent</span>
+    <div class="was">Le point P = « affluent ». Embouchure et débit : rien.</div>
+    <div class="good">P = <b>confluent</b> (l'endroit où 2 cours d'eau se rencontrent). <b>Embouchure</b> = l'endroit où le fleuve se jette dans la mer. <b>Débit</b> = la quantité d'eau qui passe en une seconde (m³/s).</div></div>
+  <div class="fix"><span class="pg">2</span><span class="q">La carte : connaître la règle, ce n'est pas assez</span>
+    <div class="was">« On suit le sens du courant pour savoir les rives. » Et l'ordre des villes : rien.</div>
+    <div class="good">Il faut <b>appliquer</b> la règle à la carte : « Le fleuve coule vers le sud. Je regarde vers l'aval : l'est est à ma gauche. La Lise arrive de l'est → rive gauche. » Ordre : Hautbourg → Milville → Portmer.</div></div>
+  <div class="fix"><span class="pg">3</span><span class="q">« De combien ? » ≠ « Combien de fois ? »</span>
+    <div class="was">Combien de fois plus d'eau ? « +260 »</div>
+    <div class="good">Combien de <b>fois</b> → je <b>divise</b> : 340 ÷ 80 = <b>4,25 fois</b>.</div></div>
+  <div class="fix"><span class="pg">4</span><span class="q">Le graphique : « quels mois » = plusieurs mois</span>
+    <div class="was">Crue : « août ». Décrue : « mars ».</div>
+    <div class="good">Crue = <b>juillet, août, septembre</b> (le débit est haut). Décrue = <b>octobre à décembre</b> (juste après la crue, le débit baisse).</div></div>
+  <div class="fix"><span class="pg">5</span><span class="q">Répondre à TOUTES les parties (la réponse est souvent dans le document)</span>
+    <div class="was">7c (deux raisons) : rien. 11 : la conséquence pour l'économie manque. 9d : « danger » alors que c'est comme le Nil.</div>
+    <div class="good">7c : les 2 raisons étaient dans le texte : <span class="mark">le village s'est agrandi dans la plaine alluviale</span> et <span class="mark">la forêt en amont a été coupée</span>. 11 : + l'<b>industrie</b> s'est développée (charbonnages, usines). 9d : pays sans pluie → la crue apporte l'eau et le limon → <b>atout</b>, comme le Nil.</div></div>
+  <div class="tip">👉 Fais les 5 onglets dans l'ordre, puis le <b>⏱️ Défi final</b> en 15 minutes. Tu as le droit de te tromper : la correction s'affiche tout de suite.</div>
+</section>
+
+<section class="view" id="p1"><h2>1️⃣ Les mots qui se ressemblent</h2>
+  <div class="rule"><h4>🔑 Pour bien définir</h4>
+  Une définition commence par <b>un nom</b> : « C'est <b>l'endroit</b> où… », « C'est <b>la quantité</b> de… », « C'est <b>l'augmentation</b> de… », « C'est <b>l'espace</b> que… ».<br>
+  <table class="mini"><tr><th>Mot</th><th>Définition</th><th>Astuce</th></tr>
+  <tr><td><b>Affluent</b></td><td>Cours d'eau qui se jette dans un autre cours d'eau.</td><td>C'est une <b>rivière</b> (une ligne).</td></tr>
+  <tr><td><b>Confluent</b></td><td><b>L'endroit</b> où deux cours d'eau se rencontrent.</td><td>C'est un <b>point</b>. « <b>Con</b> » = ensemble.</td></tr>
+  <tr><td><b>Source</b></td><td>L'endroit où un cours d'eau commence.</td><td>En <b>amont</b>, souvent en montagne.</td></tr>
+  <tr><td><b>Embouchure</b></td><td>L'endroit où un fleuve se jette dans la mer.</td><td>« <b>Bouche</b> » : le fleuve « boit » la mer. En <b>aval</b>.</td></tr>
+  <tr><td><b>Débit</b></td><td>La quantité d'eau qui passe en un endroit en une seconde.</td><td>Unité : <b>m³/s</b>.</td></tr>
+  <tr><td><b>Lit mineur</b></td><td>L'espace où coule l'eau normalement.</td><td>Entre les berges.</td></tr>
+  <tr><td><b>Lit majeur</b></td><td>L'espace occupé par l'eau pendant les crues.</td><td>= zone inondable (plaine alluviale).</td></tr>
+  <tr><td><b>Crue</b></td><td>L'augmentation du niveau et du débit d'un cours d'eau.</td><td>Ce n'est pas « quand il pleut » (ça, c'est une cause).</td></tr>
+  </table></div>
+  <div class="ex-block" id="L_p1"></div>
+</section>
+
+<section class="view" id="p2"><h2>2️⃣ La carte dans tous les sens</h2>
+  <div class="rule"><h4>🔑 Je me mets dans le bateau</h4>
+  1. Je trouve le <b>sens du courant</b> : la flèche, ou bien <b>montagnes = amont</b> et <b>mer = aval</b>.<br>
+  2. Je me mets dans un bateau et je regarde vers l'<b>aval</b> (vers la mer).<br>
+  3. Ce qui est à ma main gauche = <b>rive gauche</b>.
+  <table class="mini"><tr><th>Le fleuve coule vers…</th><th>Rive gauche</th><th>Rive droite</th></tr>
+  <tr><td>le sud ⬇️</td><td>est</td><td>ouest</td></tr><tr><td>le nord ⬆️</td><td>ouest</td><td>est</td></tr>
+  <tr><td>l'est ➡️</td><td>nord</td><td>sud</td></tr><tr><td>l'ouest ⬅️</td><td>sud</td><td>nord</td></tr></table>
+  ✍️ Ma phrase modèle : « Le fleuve coule vers le <b>___</b>. Je regarde vers l'aval : le <b>___</b> est à ma gauche. L'affluent arrive du <b>___</b>, donc c'est un affluent de rive <b>___</b>. »</div>
+  <div id="L_p2"></div>
+</section>
+
+<section class="view" id="p3"><h2>3️⃣ « De combien ? » ou « Combien de fois ? »</h2>
+  <div class="rule"><h4>🔑 Deux questions, deux calculs</h4>
+  <table class="mini"><tr><th>La question dit…</th><th>Je fais…</th><th>Exemple (80 → 340 m³/s)</th></tr>
+  <tr><td>« <b>De combien</b> a-t-il augmenté ? », « combien <b>en plus</b> ? », « quelle <b>différence</b> ? »</td><td><b>−</b> soustraction<br>(grand − petit)</td><td>340 − 80 = <b>260 m³/s</b> (avec l'unité)</td></tr>
+  <tr><td>« Combien de <b>fois</b> plus ? », « multiplié <b>par</b> combien ? »</td><td><b>÷</b> division<br>(grand ÷ petit)</td><td>340 ÷ 80 = <b>4,25 fois</b> (pas de m³/s)</td></tr></table>
+  ✔️ Vérification : 80 × 4,25 = 340. ✅</div>
+  <div class="ex-block" id="L_p3"></div>
+</section>
+
+<section class="view" id="p4"><h2>4️⃣ Le graphique : crue et décrue</h2>
+  <div class="rule"><h4>🔑 Je lis le verbe : singulier ou pluriel ?</h4>
+  « <b>Quel mois</b> » → <b>un</b> mois (le plus haut). « <b>Quels mois</b> » → <b>plusieurs</b> mois.<br>
+  📈 <b>Crue</b> = la période où le débit est <b>haut</b> (les barres foncées, les plus hautes).<br>
+  📉 <b>Décrue</b> = la période <b>juste après</b> la crue, quand le débit <b>baisse</b>.<br>
+  ❓ Danger ou atout ? Il pleut beaucoup + des maisons dans la plaine → <b>danger</b> (Wamme). Pays sans pluie + champs → <b>atout</b> (Nil).</div>
+  <div id="L_p4"></div>
+</section>
+
+<section class="view" id="p5"><h2>5️⃣ Répondre à toutes les parties</h2>
+  <div class="rule"><h4>🔑 Avant d'écrire, je compte</h4>
+  1. Je compte les <b>?</b> et les mots <b>et</b>, <b>deux</b>, <b>trois</b>, <b>puis</b>, <b>avec un exemple</b>.<br>
+  2. J'écris des numéros : 1) … 2) … pour ne rien oublier.<br>
+  3. « Lis le document » → la réponse est <b>dans le document</b> : je <span class="mark">souligne</span> les mots-indices.<br>
+  4. À la fin, je relis la question et je coche chaque partie ✔️.</div>
+  <div id="L_p5"></div>
+</section>
+
+<section class="view" id="defi"><h2>⏱️ Défi final · 15 minutes</h2>
+  <div class="timer"><b id="clock">15:00</b><button id="go">▶️ Démarrer</button><button id="rs">↺</button><span id="tmsg" style="font-size:.9rem"></span></div>
+  <div class="tip">Comme à l'examen : lis le verbe, compte les parties, cherche dans le document. Pour les questions à écrire, compare avec la correction et coche « Réussi » si c'est juste.</div>
+  <div id="L_defi"></div>
+  <div class="score" id="defiScore"></div>
+</section>
+</main>
+<footer><a href="index.html">← Retour à l'accueil</a> · <a href="geo-vallees.html">Les vallées</a></footer>
+
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id===b.dataset.v));window.scrollTo(0,0);});
+
+/* ---------- dessins ---------- */
+function river(o){ // o:{dir:'S'|'N'|'E'|'W', side:'L'|'R', fl, af, towns:[amont,milieu,embouchure], arrow:true}
+  o.id=(window._rid=(window._rid||0)+1);
+  const T={S:(x,y)=>[x,y],N:(x,y)=>[400-x,400-y],E:(x,y)=>[y,400-x],W:(x,y)=>[400-y,x]}[o.dir];
+  const P=(x,y)=>T(x,y).map(v=>Math.round(v)).join(' ');
+  const pts=[[200,55],[215,100],[190,140],[200,170],[222,215],[198,265],[210,310],[200,355]];
+  const riv='M'+pts.map(p=>P(p[0],p[1])).join(' L');
+  const ax=o.side==='L'?370:30;
+  const aff=`M${P(ax,70)} L${P((ax+200)/2,120)} L${P(200,170)}`;
+  const sea=[[0,355],[400,355],[400,400],[0,400]].map(p=>P(p[0],p[1])).join(' ');
+  const m=[[160,50],[200,5],[240,50]].map(p=>P(p[0],p[1])).join(' ');
+  const t=(x,y,s,st)=>{const [X,Y]=T(x,y);return `<text x="${X}" y="${Y}" text-anchor="middle" ${st||'font-size="15" font-weight="800"'}>${s}</text>`};
+  const dot=(x,y)=>{const [X,Y]=T(x,y);return `<circle cx="${X}" cy="${Y}" r="7" fill="#d3344a"/>`};
+  const lab=o.side==='L'?120:280;
+  let s=`<svg viewBox="-10 -10 420 420" width="100%" style="max-width:430px;display:block;margin:auto"><rect x="-10" y="-10" width="420" height="420" fill="#f3efe2"/>
+  <polygon points="${sea}" fill="#4c8de8"/>${t(200,385,'MER','font-size="16" font-weight="800" fill="#fff"')}
+  <polygon points="${m}" fill="#8a6d4a"/>${t(o.side==='L'?130:270,30,'montagnes','font-size="12" fill="#5d6473"')}
+  <path d="${riv}" fill="none" stroke="#2f6fd6" stroke-width="7" stroke-linejoin="round"/>
+  <path d="${aff}" fill="none" stroke="#2f6fd6" stroke-width="4" stroke-linejoin="round"/>
+  ${t((ax+200)/2,(o.side==='L'?100:100),o.af,'font-size="14" font-weight="800" fill="#1d3557"')}
+  ${(()=>{const [X,Y]=T(200,170);return `<circle cx="${X}" cy="${Y}" r="8" fill="none" stroke="#e07a12" stroke-width="3"/>`})()}
+  ${t(lab===120?178:222,196,'P','font-size="17" font-weight="800" fill="#e07a12"')}
+  ${dot(212,100)}${t(lab,104,o.towns[0])}${dot(214,240)}${t(lab,244,o.towns[1])}${dot(203,345)}${t(lab,336,o.towns[2])}
+  ${t(lab===120?300:100,295,'fleuve : '+o.fl,'font-size="14" font-weight="800" fill="#1d3557"')}`;
+  if(o.arrow){const [x1,y1]=T(lab===120?330:70,170),[x2,y2]=T(lab===120?330:70,230);
+    s+=`<defs><marker id="ar${o.id}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#1d3557"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d3557" stroke-width="4" marker-end="url(#ar${o.id})"/>`;}
+  s+=`<text x="395" y="10" text-anchor="end" font-size="15" font-weight="800">N ↑</text></svg>`;
+  return s;
+}
+function bars(title,v,hi){
+  const m='JFMAMJJASOND', mx=Math.max(...v), k=150/mx; let b='';
+  v.forEach((x,i)=>{const h=x*k,X=46+i*48;b+=`<rect x="${X}" y="${200-h}" width="32" height="${h}" rx="4" fill="${hi.includes(i)?'#1d4fa8':'#9dbcf0'}"/><text x="${X+16}" y="218" text-anchor="middle" font-size="15" font-weight="700">${m[i]}</text><text x="${X+16}" y="${195-h}" text-anchor="middle" font-size="12" fill="#5d6473">${x}</text>`;});
+  return `<svg viewBox="0 0 640 230" width="100%"><text x="10" y="18" font-size="15" font-weight="800">${title}</text><text x="10" y="36" font-size="12" fill="#5d6473">Débit (m³/s)</text><line x1="40" y1="200" x2="630" y2="200" stroke="#555"/>${b}</svg>`;
+}
+const doc=h=>({t:'doc',h});
+const news=h=>`<div class="tip" style="background:#fff">📰 <i>${h}</i></div>`;
+
+/* ---------- contenus ---------- */
+const DATA={
+p1:[
+ {t:'qcm',q:'À Namur, la Sambre et la Meuse se rejoignent. Namur se trouve au…',o:['affluent','confluent','embouchure','source'],a:1,f:'Un <b>point</b> où deux cours d\'eau se rencontrent = <b>confluent</b>.'},
+ {t:'qcm',q:'La Sambre est… de la Meuse.',o:['un affluent','un confluent','l\'embouchure','un fleuve'],a:0,f:'La Sambre est un <b>cours d\'eau</b> qui se jette dans la Meuse → un <b>affluent</b>.'},
+ {t:'qcm',q:'L\'Escaut se jette dans la mer du Nord près d\'Anvers. Cet endroit s\'appelle…',o:['la source','le confluent','l\'embouchure','l\'aval'],a:2,f:'Fleuve + mer = <b>embouchure</b>.'},
+ {t:'qcm',q:'La Meuse commence en France. Cet endroit s\'appelle…',o:['l\'embouchure','la source','le confluent','le delta'],a:1,f:'Le début d\'un cours d\'eau = la <b>source</b> (en amont).'},
+ {t:'qcm',q:'Dans quelle unité mesure-t-on le débit ?',o:['mètres (m)','m³/s','km/h','mm'],a:1,f:'Le débit = des m³ d\'eau <b>par seconde</b> → <b>m³/s</b>.'},
+ {t:'qcm',q:'Quelle définition est correcte pour « confluent » ?',o:['2 cours d\'eau se rencontrent.','L\'endroit où deux cours d\'eau se rencontrent.','Un cours d\'eau qui se jette dans un autre.'],a:1,f:'Une définition commence par un <b>nom</b> : « <b>L\'endroit</b> où… ». La 3<sup>e</sup>, c\'est la définition d\'<b>affluent</b>.'},
+ {t:'qcm',q:'« Le cours d\'eau déborde et inonde la plaine. » Est-ce une bonne définition du lit majeur ?',o:['Oui','Non'],a:1,f:'Non : c\'est ce qui <b>se passe</b> (une inondation). Le lit majeur est un <b>espace</b> : « l\'espace occupé par l\'eau pendant les crues ».'},
+ {t:'op',q:'Écris la définition de <b>débit</b> (avec l\'unité).',a:'Le débit est la <b>quantité d\'eau</b> qui passe en un endroit d\'un cours d\'eau <b>en une seconde</b>. Il se mesure en <b>m³/s</b>.'},
+ {t:'op',q:'Écris la définition d\'<b>embouchure</b>, puis donne un exemple belge.',a:'L\'embouchure est <b>l\'endroit</b> où un fleuve se jette dans la mer. Exemple : l\'embouchure de l\'<b>Yser</b> à Nieuport (mer du Nord), ou de l\'Escaut près d\'Anvers.'},
+ {t:'op',q:'Explique la différence entre <b>affluent</b> et <b>confluent</b> en 2 phrases.',a:'Un <b>affluent</b> est un <b>cours d\'eau</b> qui se jette dans un autre (ex. : la Sambre). Le <b>confluent</b> est l\'<b>endroit</b> où ils se rencontrent (ex. : Namur).'},
+],
+p2:[
+ doc(river({dir:'N',side:'L',fl:'la Norde',af:'la Vire',towns:['Basmont','Centreville','Portnord'],arrow:true})),
+ {t:'qcm',q:'Carte 1 · Vers où coule la Norde ?',o:['vers le sud','vers le nord','vers l\'est'],a:1,f:'La flèche et la mer sont en <b>haut</b> → vers le <b>nord</b>.'},
+ {t:'qcm',q:'Classe les villes de l\'amont vers l\'aval.',o:['Portnord → Centreville → Basmont','Basmont → Centreville → Portnord','Centreville → Basmont → Portnord'],a:1,f:'Amont = près des <b>montagnes</b> (Basmont). Aval = près de la <b>mer</b> (Portnord).'},
+ {t:'qcm',q:'La Vire est un affluent de…',o:['rive gauche','rive droite'],a:0,f:'Le fleuve coule vers le nord. Je regarde vers le nord : l\'<b>ouest</b> est à ma gauche. La Vire arrive de l\'ouest → <b>rive gauche</b>.'},
+ {t:'qcm',q:'Portnord se trouve près…',o:['de la source','du confluent','de l\'embouchure'],a:2,f:'Portnord est au bord de la mer → près de l\'<b>embouchure</b>.'},
+ doc(river({dir:'E',side:'R',fl:'la Lève',af:'le Riou',towns:['Ouestbourg','Milieu-sur-Lève','Estport'],arrow:true})),
+ {t:'qcm',q:'Carte 2 · Comment s\'appelle le point P ?',o:['un affluent','un confluent','une embouchure','une source'],a:1,f:'P est l\'<b>endroit</b> où le Riou rejoint la Lève → <b>confluent</b>.'},
+ {t:'qcm',q:'Le Riou est un affluent de…',o:['rive gauche','rive droite'],a:1,f:'La Lève coule vers l\'<b>est</b>. Je regarde vers l\'est : le <b>nord</b> est à ma gauche, le <b>sud</b> à ma droite. Le Riou arrive du sud → <b>rive droite</b>.'},
+ {t:'op',q:'Carte 2 · Écris la phrase modèle complète pour le Riou.',a:'La Lève coule vers l\'<b>est</b>. Je regarde vers l\'aval : le <b>nord</b> est à ma gauche. Le Riou arrive du <b>sud</b>, donc c\'est un affluent de <b>rive droite</b>.'},
+ doc(river({dir:'W',side:'L',fl:'l\'Oussa',af:'la Sèvre',towns:['Hautval','Lavaux','Merlin'],arrow:false})),
+ {t:'qcm',q:'Carte 3 · Il n\'y a pas de flèche ! Vers où coule l\'Oussa ?',o:['vers l\'est','vers l\'ouest','on ne peut pas savoir'],a:1,f:'Les <b>montagnes</b> sont à l\'est (amont) et la <b>mer</b> à l\'ouest (aval) → vers l\'<b>ouest</b>.'},
+ {t:'qcm',q:'Classe les villes de l\'amont vers l\'aval.',o:['Merlin → Lavaux → Hautval','Hautval → Lavaux → Merlin','Lavaux → Hautval → Merlin'],a:1,f:'Hautval est près des montagnes (amont), Merlin près de la mer (aval).'},
+ {t:'qcm',q:'La Sèvre est un affluent de…',o:['rive gauche','rive droite'],a:0,f:'L\'Oussa coule vers l\'<b>ouest</b>. Je regarde vers l\'ouest : le <b>sud</b> est à ma gauche. La Sèvre arrive du sud → <b>rive gauche</b>.'},
+ doc(river({dir:'S',side:'R',fl:'la Dure',af:'l\'Aube',towns:['Mont-Dure','Duréville','Mer-sur-Dure'],arrow:false})),
+ {t:'qcm',q:'Carte 4 · L\'Aube est un affluent de…',o:['rive gauche','rive droite'],a:1,f:'La Dure coule vers le <b>sud</b> (montagnes en haut, mer en bas). Je regarde vers le sud : l\'<b>est</b> est à ma gauche, l\'<b>ouest</b> à ma droite. L\'Aube arrive de l\'ouest → <b>rive droite</b>.'},
+ {t:'op',q:'Carte 4 · Réponds comme à l\'examen : a) Classe les villes de l\'amont vers l\'aval. b) Comment s\'appelle P ? c) L\'Aube : rive gauche ou droite ? <b>Explique</b>. d) Mer-sur-Dure est près de quelle partie du fleuve ?',a:'a) Mont-Dure → Duréville → Mer-sur-Dure. b) P = <b>confluent</b>. c) La Dure coule vers le sud (des montagnes vers la mer). Je regarde vers l\'aval : l\'ouest est à ma droite. L\'Aube arrive de l\'ouest → affluent de <b>rive droite</b>. d) Près de l\'<b>embouchure</b>.'},
+],
+p3:[
+ {t:'qcm',q:'« De combien le débit a-t-il augmenté ? » Je fais…',o:['une soustraction (−)','une division (÷)'],a:0,f:'« De combien » = la <b>différence</b> → soustraction, avec l\'unité m³/s.'},
+ {t:'qcm',q:'« Combien de fois plus d\'eau passe-t-il ? » Je fais…',o:['une soustraction (−)','une division (÷)'],a:1,f:'« Combien de <b>fois</b> » → <b>division</b>, sans unité.'},
+ {t:'qcm',q:'« Le débit a été multiplié par combien ? » Je fais…',o:['une soustraction (−)','une division (÷)'],a:1,f:'« Multiplié <b>par</b> combien » = combien de fois → <b>division</b>.'},
+ {t:'qcm',q:'« Combien de m³/s en plus pendant la crue ? » Je fais…',o:['une soustraction (−)','une division (÷)'],a:0,f:'« En plus » = la <b>différence</b> → soustraction.'},
+ {t:'num',q:'Une rivière passe de <b>50 m³/s</b> à <b>200 m³/s</b>. De combien le débit a-t-il augmenté ? (en m³/s)',a:150,f:'200 − 50 = <b>150 m³/s</b>.'},
+ {t:'num',q:'Même rivière (50 → 200 m³/s). Combien de fois plus d\'eau passe-t-il ?',a:4,f:'200 ÷ 50 = <b>4 fois</b>. Vérif : 50 × 4 = 200 ✅'},
+ {t:'num',q:'La Molle passe de <b>120 m³/s</b> à <b>420 m³/s</b>. Combien de fois plus d\'eau ?',a:3.5,f:'420 ÷ 120 = <b>3,5 fois</b>.'},
+ {t:'num',q:'La Molle (120 → 420 m³/s). De combien le débit a-t-il augmenté ? (en m³/s)',a:300,f:'420 − 120 = <b>300 m³/s</b>.'},
+ {t:'num',q:'Un fleuve passe de <b>300 m³/s</b> à <b>1 500 m³/s</b>. Par combien le débit a-t-il été multiplié ?',a:5,f:'1 500 ÷ 300 = <b>5</b>. Il a été multiplié par 5.'},
+ {t:'op',q:'🔍 Trouve l\'erreur. Question : « Combien de fois plus d\'eau passe-t-il (80 → 340 m³/s) ? » Réponse d\'un élève : « +260 ». Corrige.',a:'L\'élève a fait une <b>soustraction</b>, alors que « combien de <b>fois</b> » demande une <b>division</b> : 340 ÷ 80 = <b>4,25 fois</b> plus d\'eau.'},
+],
+p4:[
+ doc(bars('L\'Ourthelle (rivière belge inventée) · débit moyen',[90,85,70,45,30,20,15,15,20,40,70,95],[0,1,11])),
+ {t:'qcm',q:'Pendant quels mois y a-t-il la crue ?',o:['décembre','décembre, janvier, février','juillet, août'],a:1,f:'« Quel<b>s</b> mois » = plusieurs → les barres les plus hautes : <b>décembre, janvier, février</b> (l\'hiver).'},
+ {t:'qcm',q:'Quel mois le débit est-il le plus haut ?',o:['décembre','décembre, janvier, février','novembre'],a:0,f:'« Quel mois » = <b>un seul</b> : décembre (95 m³/s).'},
+ {t:'qcm',q:'Pendant quels mois y a-t-il la décrue ?',o:['juillet, août','mars, avril, mai','octobre, novembre'],a:1,f:'Juste <b>après</b> la crue, le débit baisse : <b>mars (70), avril (45), mai (30)</b>.'},
+ {t:'qcm',q:'D\'où vient surtout l\'eau de la crue de l\'Ourthelle ?',o:['de la pluie en hiver','de la mer','du désert'],a:0,f:'En Belgique, il pleut beaucoup en <b>hiver</b> → le débit monte.'},
+ doc(bars('Le Daro (pays sans pluie, inventé) · débit moyen',[40,40,60,200,380,300,150,80,50,40,40,40],[3,4,5])),
+ {t:'qcm',q:'Pendant quels mois y a-t-il la crue du Daro ?',o:['mai','avril, mai, juin','juillet, août, septembre'],a:1,f:'Les barres foncées : <b>avril, mai, juin</b>.'},
+ {t:'qcm',q:'Pendant quels mois y a-t-il la décrue ?',o:['janvier, février','juillet, août, septembre','octobre, novembre, décembre'],a:1,f:'Après juin, le débit baisse : <b>juillet (150), août (80), septembre (50)</b>.'},
+ {t:'qcm',q:'Il ne pleut presque jamais dans ce pays. D\'où vient l\'eau ?',o:['de l\'amont, où il pleut','de la mer','des usines'],a:0,f:'L\'eau vient de l\'<b>amont</b> (la source, loin, où il pleut), comme pour le Nil.'},
+ {t:'qcm',q:'Pour les paysans du Daro, la crue est…',o:['un danger','un atout'],a:1,f:'Pays sans pluie : la crue apporte <b>l\'eau</b> et le <b>limon</b> fertile → <b>atout</b>, comme le <b>Nil</b>.'},
+ {t:'op',q:'Justifie : la crue est un danger ou un atout pour les habitants de l\'Ourthelle, qui ont construit des maisons dans la plaine alluviale ? Compare avec un fleuve du cours.',a:'C\'est un <b>danger</b> : les maisons sont dans la plaine alluviale (lit majeur), elles seront inondées. C\'est comme la <b>Wamme</b> (ou la Turia, le Yangtsé). Au contraire, pour le <b>Nil</b>, la crue est un atout, car il ne pleut pas en Égypte et le limon rend le sol fertile.'},
+],
+p5:[
+ {t:'qcm',q:'« Qu\'a-t-on fait à la Sambre pour faciliter la navigation ? Quelle a été la conséquence pour l\'économie de la région ? » Combien de parties dans ma réponse ?',o:['1','2','3'],a:1,f:'Deux <b>?</b> → <b>2 parties</b> : ce qu\'on a fait + la conséquence.'},
+ {t:'op',q:'Réponds aux 2 parties : « Qu\'a-t-on fait à la Sambre pour faciliter la navigation ? Quelle a été la conséquence pour l\'économie de la région ? »',a:'1) On a <b>rectifié</b> son tracé (coupé les méandres) et <b>approfondi</b> son lit : elle est 30 km plus courte. 2) Conséquence : l\'<b>industrie</b> s\'est développée le long de la Sambre (charbonnages, verreries, usines chimiques), car on pouvait transporter les marchandises en bateau toute l\'année.'},
+ {t:'qcm',q:'« Une commune veut construire un quartier dans la plaine alluviale. Es-tu d\'accord ? Donne un avantage, un danger et une solution, avec au moins un exemple du cours. » Combien d\'éléments ?',o:['3','4','5'],a:2,f:'<b>5</b> : mon avis + un avantage + un danger + une solution + un <b>exemple du cours</b>. Dans ton test, l\'exemple manquait !'},
+ doc(news('« La Varette (rivière inventée) déborde de plus en plus souvent. En 20 ans, <b>la forêt</b> sur les versants <b>a été coupée</b> pour faire des champs. Un <b>supermarché et son parking</b> ont été construits <b>au bord de l\'eau</b>. On a aussi <b>supprimé les méandres</b> pour que l\'eau aille plus vite. »')),
+ {t:'qcm',q:'« Explique deux raisons pour lesquelles l\'homme est responsable des inondations de la Varette. » Où est la réponse ?',o:['dans ma tête uniquement','dans le texte','on ne peut pas savoir'],a:1,f:'« Lis le document » → les raisons sont <b>dans le texte</b> : je souligne <span class="mark">forêt coupée</span>, <span class="mark">parking au bord de l\'eau</span>, <span class="mark">méandres supprimés</span>.'},
+ {t:'op',q:'Explique <b>deux</b> raisons pour lesquelles l\'homme est en partie responsable des inondations de la Varette.',a:'1) La <b>forêt a été coupée</b> : les arbres n\'absorbent plus la pluie, l\'eau ruisselle vite vers la rivière (comme à Bornéo). 2) Le <b>parking</b> a été construit au bord de l\'eau : le béton empêche l\'eau d\'entrer dans le sol et prend la place de l\'eau dans le lit majeur (comme le Var). <i>(Aussi accepté : les méandres supprimés, l\'eau arrive plus vite en aval.)</i>'},
+ {t:'qcm',q:'Photo : des kayaks et un camping au bord de l\'eau. Quelle(s) utilisation(s) ?',o:['tourisme','tourisme + agriculture','tourisme + industrie'],a:0,f:'Kayak et camping = loisirs = <b>tourisme</b> seulement. Pas d\'animaux ni de champs → pas d\'agriculture.'},
+ {t:'op',q:'🔍 Trouve l\'erreur. Question : « Pourquoi a-t-on voûté la Senne ? <b>Donne deux raisons.</b> » Réponse : « À cause des inondations. »',a:'Il manque la 2<sup>e</sup> raison. Correct : 1) la Senne <b>inondait</b> Bruxelles (inondations de 1866) ; 2) son eau était <b>sale</b> et donnait une <b>maladie grave</b>.'},
+],
+defi:[
+ {t:'qcm',q:'1. L\'endroit où l\'Ourthe rejoint la Meuse à Liège est…',o:['un affluent','un confluent','une embouchure'],a:1,f:'Un <b>endroit</b> où deux cours d\'eau se rencontrent = <b>confluent</b>.'},
+ {t:'op',q:'2. Définis : <b>débit</b> (avec l\'unité) et <b>embouchure</b>.',a:'Débit : la quantité d\'eau qui passe en un endroit en une seconde, en <b>m³/s</b>. Embouchure : l\'endroit où un fleuve se jette dans la mer.'},
+ doc(river({dir:'E',side:'L',fl:'la Brève',af:'le Lot',towns:['Amontel','Brévine','Côteville'],arrow:false})),
+ {t:'qcm',q:'3. Classe les villes de l\'amont vers l\'aval.',o:['Côteville → Brévine → Amontel','Amontel → Brévine → Côteville','Brévine → Amontel → Côteville'],a:1,f:'Montagnes à l\'ouest = amont (Amontel), mer à l\'est = aval (Côteville).'},
+ {t:'qcm',q:'4. Le Lot est un affluent de…',o:['rive gauche','rive droite'],a:0,f:'La Brève coule vers l\'<b>est</b>. Je regarde vers l\'est : le <b>nord</b> est à ma gauche. Le Lot arrive du nord → <b>rive gauche</b>.'},
+ {t:'num',q:'5. Un fleuve passe de 60 m³/s à 240 m³/s. Combien de fois plus d\'eau ?',a:4,f:'240 ÷ 60 = <b>4 fois</b>.'},
+ {t:'num',q:'6. Même fleuve (60 → 240 m³/s). De combien le débit a-t-il augmenté ? (m³/s)',a:180,f:'240 − 60 = <b>180 m³/s</b>.'},
+ doc(bars('Le Sahrou (pays désertique, inventé) · débit moyen',[30,30,30,40,60,140,320,410,260,120,50,35],[6,7,8])),
+ {t:'qcm',q:'7. Pendant quels mois y a-t-il la crue ?',o:['août','juillet, août, septembre','octobre, novembre, décembre'],a:1,f:'Quel<b>s</b> mois → plusieurs : <b>juillet, août, septembre</b>.'},
+ {t:'qcm',q:'8. Pendant quels mois y a-t-il la décrue ?',o:['octobre, novembre, décembre','janvier, février, mars','juin'],a:0,f:'Juste après la crue, le débit baisse : <b>octobre (120), novembre (50), décembre (35)</b>.'},
+ {t:'op',q:'9. Pour les paysans du Sahrou, la crue est-elle un danger ou un atout ? Justifie et compare avec un fleuve du cours.',a:'Un <b>atout</b> : il ne pleut pas, la crue apporte l\'<b>eau</b> (venue de l\'amont) et le <b>limon</b> fertile pour les champs. C\'est comme le <b>Nil</b> en Égypte (« don du Nil »).'},
+ doc(news('« À Pontaval, le débit normal de la Rousse est de 90 m³/s. En 2024, il a atteint 360 m³/s. Depuis 10 ans, <b>des maisons ont été construites dans la plaine alluviale</b> et <b>les haies et les bois autour des champs ont été arrachés</b>. »')),
+ {t:'op',q:'10. a) Combien de fois plus d\'eau en 2024 ? b) Explique <b>deux</b> raisons pour lesquelles l\'homme est en partie responsable.',a:'a) 360 ÷ 90 = <b>4 fois</b>. b) 1) Des <b>maisons dans la plaine alluviale</b> : le béton empêche l\'eau d\'entrer dans le sol et prend la place de l\'eau (comme le Var). 2) Les <b>haies et les bois arrachés</b> : l\'eau de pluie n\'est plus retenue, elle ruisselle vite vers la rivière.'},
+]};
+
+/* ---------- moteur ---------- */
+let done={}; try{done=JSON.parse(localStorage.getItem('geoV2Done')||'{}');}catch(e){}
+const save=()=>{try{localStorage.setItem('geoV2Done',JSON.stringify(done));}catch(e){} bar();};
+let TOTAL=0;
+function render(key){
+  let h='',n=0; const blk=key==='p1'||key==='p3';
+  DATA[key].forEach((it,i)=>{const id=key+'_'+i;
+    if(it.t==='doc'){h+=`<div class="svgwrap">${it.h}</div>`;return;}
+    TOTAL++; n++;
+    let inner='';
+    if(it.t==='qcm') inner=`<div class="opts">${it.o.map((o,k)=>`<button data-id="${id}" data-k="${k}">${o}</button>`).join('')}</div>`;
+    if(it.t==='num') inner=`<div class="num"><input inputmode="decimal" id="in_${id}" placeholder="ta réponse"><button data-id="${id}">Vérifier</button></div>`;
+    if(it.t==='op') inner=`<div class="op"><textarea rows="3" placeholder="J'écris ma réponse ici…"></textarea><button class="show" data-id="${id}">👀 Voir la correction</button>
+      <label class="done" style="margin-left:8px"><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}> Réussi ✅</label></div>`;
+    const fb=it.t==='op'?`<div class="fb ok" id="fb_${id}">✍️ ${it.a}</div>`:`<div class="fb" id="fb_${id}"></div>`;
+    h+=`<div class="it"><div class="qn">${it.q}</div>${inner}${fb}</div>`;
+  });
+  const el=document.getElementById('L_'+key);
+  el.innerHTML=blk?h:`<div class="ex-block">${h}</div>`;
+}
+Object.keys(DATA).forEach(render);
+function find(id){const [k,i]=id.split('_');return DATA[k][+i];}
+function show(id,ok,txt){const f=document.getElementById('fb_'+id);f.className='fb on '+(ok?'ok':'ko');f.innerHTML=(ok?'✅ Bravo ! ':'❌ Pas encore. ')+txt;}
+document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id,it=find(id),k=+b.dataset.k,ok=k===it.a;
+  b.classList.add(ok?'good':'bad');
+  if(ok){ if(!(id in done)) done[id]=1; show(id,true,it.f); b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=true);}
+  else { if(!(id in done)) done[id]=0; show(id,false,'Relis la règle en haut de la page et essaie encore.');}
+  save(); defiScore();
+});
+document.querySelectorAll('.num button').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id,it=find(id),v=parseFloat(document.getElementById('in_'+id).value.replace(/\s/g,'').replace(',','.'));
+  const ok=Math.abs(v-it.a)<0.01;
+  if(!(id in done)) done[id]=ok?1:0;
+  show(id,ok,ok?it.f:'Est-ce « de combien » (−) ou « combien de fois » (÷) ? Essaie encore.');
+  save(); defiScore();
+});
+document.querySelectorAll('.op button.show').forEach(b=>b.onclick=()=>{
+  const f=document.getElementById('fb_'+b.dataset.id); f.classList.toggle('on');
+  b.textContent=f.classList.contains('on')?'🙈 Cacher':'👀 Voir la correction';});
+document.querySelectorAll('.op input[type=checkbox]').forEach(c=>c.onchange=()=>{
+  c.checked?done[c.dataset.id]=1:delete done[c.dataset.id]; save(); defiScore();});
+function bar(){const n=Object.keys(done).length;
+  document.getElementById('pbar').style.width=(100*n/TOTAL)+'%';
+  document.getElementById('ptxt').textContent=`${n} / ${TOTAL} questions faites`+(n===TOTAL?' 🎉 Bravo Yassin !':'');}
+function defiScore(){
+  const ids=DATA.defi.map((it,i)=>it.t==='doc'?null:'defi_'+i).filter(Boolean);
+  const first=ids.filter(id=>done[id]===1).length;
+  document.getElementById('defiScore').innerHTML=`<div>Défi final · réussi du premier coup<b>${first} / ${ids.length}</b></div>`;}
+bar(); defiScore();
+
+/* ---------- chrono ---------- */
+let left=900,tm=null;
+const clk=()=>{document.getElementById('clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');};
+document.getElementById('go').onclick=e=>{
+  if(tm){clearInterval(tm);tm=null;e.target.textContent='▶️ Continuer';return;}
+  e.target.textContent='⏸️ Pause';
+  tm=setInterval(()=>{left--;clk();
+    if(left===300) document.getElementById('tmsg').textContent='⚠️ Plus que 5 minutes : réponds à tout, même court !';
+    if(left<=0){clearInterval(tm);tm=null;document.getElementById('tmsg').textContent='⏰ Temps fini ! Compte tes réponses.';}},1000);};
+document.getElementById('rs').onclick=()=>{clearInterval(tm);tm=null;left=900;clk();document.getElementById('go').textContent='▶️ Démarrer';document.getElementById('tmsg').textContent='';};
+</script>
+</body>
+</html>

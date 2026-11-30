@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Géo – Le relief (p.3-18) · Yassin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --ink:#1f2430; --muted:#5d6473; --card:#fff; --line:#e3ded2;
+  --def:#2f6fd6; --def-bg:#e8f0fd;      /* bleu = définitions */
+  --ex:#1f9a5b; --ex-bg:#e5f6ec;        /* vert = exemples / lieux */
+  --cause:#e07a12; --cause-bg:#fdf0e1;  /* orange = causes */
+  --cons:#d3344a; --cons-bg:#fce8eb;    /* rouge = conséquences / dangers */
+  --sol:#7b4fc9; --sol-bg:#f0eafb;      /* violet = solutions / actions de l'homme */
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{background:#1d3557;color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:1.35rem;line-height:1.25}
+header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px;background:#1d3557;overflow-x:auto}
+nav button{flex:1 0 auto;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;font-size:.92rem;background:#2c4a72;color:#cfe0ff;cursor:pointer}
+nav button.on{background:#ffd166;color:#1d3557}
+main{max-width:980px;margin:0 auto;padding:14px}
+section.view{display:none} section.view.on{display:block}
+h2{font-size:1.25rem;margin:22px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.c-def{background:var(--def-bg);color:var(--def)} .c-ex{background:var(--ex-bg);color:var(--ex)}
+.c-cause{background:var(--cause-bg);color:var(--cause)} .c-cons{background:var(--cons-bg);color:var(--cons)}
+.c-sol{background:var(--sol-bg);color:var(--sol)}
+.tip{background:#fff8dc;border:2px dashed #e6c35c;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+
+/* ---- carte mentale ---- */
+.map{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 18px;margin:0 0 22px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.map .num{font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.center{display:block;width:fit-content;max-width:100%;margin:6px auto 16px;background:#1d3557;color:#fff;font-weight:800;font-size:1.1rem;padding:10px 20px;border-radius:999px;text-align:center;position:relative}
+.center small{display:block;font-weight:600;font-size:.8rem;opacity:.8}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;position:relative}
+.br{border-radius:16px;padding:10px 12px;border:2px solid;position:relative}
+.br h3{margin:0 0 6px;font-size:1rem;display:flex;align-items:center;gap:6px}
+.br ul{margin:0;padding-left:18px} .br li{margin:3px 0}
+.br.def{border-color:var(--def);background:var(--def-bg)} .br.def h3{color:var(--def)}
+.br.ex{border-color:var(--ex);background:var(--ex-bg)} .br.ex h3{color:var(--ex)}
+.br.cause{border-color:var(--cause);background:var(--cause-bg)} .br.cause h3{color:var(--cause)}
+.br.cons{border-color:var(--cons);background:var(--cons-bg)} .br.cons h3{color:var(--cons)}
+.br.sol{border-color:var(--sol);background:var(--sol-bg)} .br.sol h3{color:var(--sol)}
+b.k{background:#fff;border-radius:6px;padding:0 4px}
+.link{margin-top:12px;font-size:.92rem;background:#eef3f8;border-left:5px solid #1d3557;border-radius:8px;padding:8px 10px}
+.link::before{content:"🔗 Lien : ";font-weight:800}
+
+/* chaîne cause → conséquence */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.chain span{border-radius:12px;padding:6px 10px;font-weight:700;font-size:.92rem}
+.chain i{font-style:normal;font-weight:800;color:var(--muted)}
+
+/* schéma */
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0}
+svg text{font-family:Nunito,sans-serif}
+
+/* corrections */
+.fix{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.fix .pg{display:inline-block;background:#1d3557;color:#fff;border-radius:8px;padding:1px 8px;font-weight:800;font-size:.82rem;margin-right:6px}
+.fix .q{font-weight:800}
+.fix .was{color:var(--cons);margin:6px 0 2px}
+.fix .was::before{content:"✗ Il a écrit : ";font-weight:800}
+.fix .good{color:var(--ex);margin:2px 0}
+.fix .good::before{content:"✓ À retenir : ";font-weight:800}
+.fix .ok{color:var(--def)}
+.fix .ok::before{content:"👍 ";}
+
+/* exercices */
+.ex-block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0}
+.ex-block h3{margin:0 0 4px;font-size:1.05rem}
+.type{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.t-th{background:var(--def-bg);color:var(--def)} .t-pr{background:var(--cause-bg);color:var(--cause)} .t-li{background:var(--sol-bg);color:var(--sol)}
+.qa{border-top:1px dashed var(--line);padding:10px 0 6px}
+.qa:first-of-type{border-top:0}
+.qa .qn{font-weight:700}
+.qa label.done{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);margin-right:10px;cursor:pointer}
+button.gshow,.qa button.show{border:0;background:#1d3557;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;margin-top:6px}
+.ans{display:none;background:var(--ex-bg);border-left:5px solid var(--ex);border-radius:10px;padding:8px 10px;margin-top:8px}
+.ans.on{display:block}
+.progress{position:sticky;top:60px;z-index:4;background:var(--bg);padding:6px 0}
+.bar{height:12px;border-radius:999px;background:#e5e0d3;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,#1f9a5b,#ffd166);width:0;transition:width .3s}
+.progress small{font-weight:700;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+table.mini td,table.mini th{border:1px solid var(--line);padding:5px 7px;text-align:left}
+table.mini th{background:#f2efe6}
+.check li{margin:6px 0}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.s4{border-radius:16px;padding:12px;border:2px solid;display:flex;flex-direction:column;gap:4px}
+.s4 b{font-size:1.05rem}.s4 span{font-size:.95rem}
+.sn{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.s1{border-color:var(--def);background:var(--def-bg)}.s1 .sn{background:var(--def)}
+.s2{border-color:var(--sol);background:var(--sol-bg)}.s2 .sn{background:var(--sol)}
+.s3{border-color:var(--cause);background:var(--cause-bg)}.s3 .sn{background:var(--cause)}
+.s4b{border-color:var(--ex);background:var(--ex-bg)}.s4b .sn{background:var(--ex)}
+.stepbox{border-left:6px solid;border-radius:10px;padding:6px 10px;margin:8px 0;background:#fafafa}
+.stepbox label{display:block;font-weight:800;font-size:.9rem}
+.stepbox textarea{width:100%;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:4px}
+.s1b{border-color:var(--def)}.s2b{border-color:var(--sol)}.s3b{border-color:var(--cause)}.s4bb,.stepbox.s4b{border-color:var(--ex);background:#fafafa}
+.parts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.parts a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:.85rem;padding:7px 10px;border-radius:10px;background:#2c4a72;color:#cfe0ff}.parts a.on{background:#fff;color:#1d3557}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+@media print{nav,.progress,button.show{display:none} section.view{display:block} .ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>⛰️ Le relief et ses représentations</h1>
+  <p>Géographie 2<sup>e</sup> · Cours p. 3 → 18 · Partie 1 du thème « Vallées et volcans » · Révision de Yassin</p>
+  <div class="parts"><a class="on" href="geo-relief.html">Partie 1 · Le relief (p. 3-18)</a><a href="geo-vallees.html">Partie 2 · Les vallées (p. 19-26)</a></div>
+</header>
+<nav>
+  <button data-v="resume" class="on">🧠 Résumé</button>
+  <button data-v="methode">🧭 Méthode</button>
+  <button data-v="erreurs">🔍 Mes corrections</button>
+  <button data-v="exos">✏️ Exercices</button>
+  <button data-v="guide">🧩 Entraînement</button>
+  <button data-v="check">✅ Avant l'examen</button>
+</nav>
+<main>
+
+<section class="view on" id="resume">
+  <div class="legend">
+    <span class="chip c-def">🔵 Définition</span>
+    <span class="chip c-ex">🟢 Exemple / lieu</span>
+    <span class="chip c-cause">🟠 Comment reconnaître</span>
+    <span class="chip c-cons">🔴 Attention / piège</span>
+    <span class="chip c-sol">🟣 Calcul / méthode</span>
+  </div>
+  <div class="tip">💡 Lis <b>une carte à la fois</b>, cache-la, puis redis-la avec tes mots. Les cadres <b>🔗 Lien</b> relient cette partie à la partie 2 (les vallées).</div>
+
+  <!-- CARTE 1 -->
+  <div class="map">
+    <div class="num">CARTE 1 · LA GÉOGRAPHIE ET LE RELIEF (p. 3)</div>
+    <div class="center">Qu'est-ce que le relief ?</div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 La géographie</h3><ul>
+        <li>Science qui étudie <b>la Terre, ses paysages</b> et les <b>relations entre l'homme et son environnement</b>.</li>
+        <li><b>Géo</b> = Terre · <b>graphie</b> = décrire.</li></ul></div>
+      <div class="br def"><h3>🔵 Le relief</h3><ul>
+        <li>Ce sont les <b>irrégularités</b> (les formes) de la <b>surface de la Terre</b>.</li>
+        <li>Mots pour les décrire : plat, ondulé, brisé · pente faible / forte · versant abrupt · vallée large / encaissée.</li></ul></div>
+      <div class="br ex"><h3>🟢 3 formes de relief</h3><ul>
+        <li><b>Plaines</b> · <b>Plateaux</b> · <b>Montagnes</b></li></ul></div>
+    </div>
+    <div class="svgwrap" id="profilsResume"></div>
+  </div>
+
+  <!-- CARTE 2 -->
+  <div class="map">
+    <div class="num">CARTE 2 · LES PLAINES (p. 3-4)</div>
+    <div class="center">🌾 La plaine<small>basse et plate</small></div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 Définition</h3><ul>
+        <li>Surface <b>plane</b>, peu ondulée, faiblement inclinée et <b>peu élevée : de 0 à 200 m</b>.</li>
+        <li>Les cours d'eau y coulent <b>lentement</b> et font des courbes appelées <b>méandres</b>.</li></ul></div>
+      <div class="br cause"><h3>🟠 3 types de plaine</h3><ul>
+        <li><b>Plaine d'érosion</b> : le relief a été <b>usé</b> pendant des centaines de millions d'années.</li>
+        <li><b>Plaine alluviale</b> (sédimentaire) : faite de <b>dépôts du fleuve</b> (alluvions) en couches horizontales (strates).</li>
+        <li><b>Plaine littorale</b> (fluvio-marine) : au bord de la mer, faite par les fleuves <b>et</b> la mer.</li></ul></div>
+      <div class="br ex"><h3>🟢 Exemples</h3><ul>
+        <li>Plaine de <b>Flandre</b>, plaine du <b>Ruppel</b> (affluent de l'Escaut).</li>
+        <li>Sibérie, Gange, Mississippi, Huang He, bassin de l'Amazonie.</li></ul></div>
+    </div>
+    <div class="link">Partie 2 : la <b>plaine alluviale</b> au fond des vallées = le <b>lit majeur</b>, plate et fertile… mais <b>inondable</b>.</div>
+  </div>
+
+  <!-- CARTE 3 -->
+  <div class="map">
+    <div class="num">CARTE 3 · LES PLATEAUX (p. 4)</div>
+    <div class="center">🏞️ Le plateau<small>assez haut, mais plat en surface</small></div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 Définition</h3><ul>
+        <li>Surfaces <b>assez planes</b> ou légèrement <b>ondulées</b>, de pentes variables.</li>
+        <li>Les cours d'eau y coulent dans des <b>vallées encaissées</b> (en U, en V, gorges ou canyons).</li></ul></div>
+      <div class="br ex"><h3>🟢 Exemples</h3><ul>
+        <li><b>Ardennes</b> (haut plateau), plateau de <b>Brabant</b>.</li>
+        <li>Plateau du <b>Colorado</b> : la rivière coule 1500 m plus bas (canyon).</li>
+        <li>Plateau du <b>Tibet</b> : 4000 m d'altitude moyenne. Plateau du Brésil.</li></ul></div>
+      <div class="br ex"><h3>🟢 Point culminant de la Belgique</h3><ul>
+        <li><b>Signal de Botrange = 694 m</b> (sur le plateau des Ardennes).</li></ul></div>
+    </div>
+    <div class="link">Partie 2 : la <b>Semois</b> coule dans une vallée encaissée du plateau ardennais.</div>
+  </div>
+
+  <!-- CARTE 4 -->
+  <div class="map">
+    <div class="num">CARTE 4 · LES MONTAGNES (p. 4-5)</div>
+    <div class="center">🏔️ La montagne<small>haute et accidentée</small></div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 Définition</h3><ul>
+        <li>Régions <b>élevées</b> au relief <b>accidenté</b>.</li>
+        <li>Découpées par des <b>vallées profondes</b> où coulent des rivières rapides : les <b>torrents</b>.</li>
+        <li>Les pentes sont <b>raides et longues</b>.</li></ul></div>
+      <div class="br cons"><h3>🔴 Attention !</h3><ul>
+        <li><b>Pas de montagnes en Belgique !</b> (le plus haut = 694 m, c'est un plateau)</li>
+        <li>Mont Blanc (Alpes) : environ <b>4809 m</b>.</li></ul></div>
+      <div class="br cause"><h3>🟠 Montagnes vieilles</h3><ul>
+        <li>Massifs <b>anciens</b> : 400 à 250 millions d'années.</li>
+        <li>Formes <b>lourdes, arrondies</b>, sommets <b>usés</b> (érodés par l'eau, la glace, le vent…).</li>
+        <li>Ex. : Vosges, Massif central, Oural.</li></ul></div>
+      <div class="br cause"><h3>🟠 Montagnes jeunes</h3><ul>
+        <li>Massifs <b>récents</b> : environ 70 millions d'années.</li>
+        <li>Sommets <b>pointus</b>, souvent enneigés : pics, pyramides, dents, aiguilles.</li>
+        <li>Ex. : Alpes (Mont Blanc), Himalaya (<b>Everest</b>).</li></ul></div>
+    </div>
+    <div class="svgwrap" id="montsResume"></div>
+  </div>
+
+  <!-- CARTE 5 synthèse -->
+  <div class="map">
+    <div class="num">CARTE 5 · SYNTHÈSE DES 3 RELIEFS (p. 5 + p. 10)</div>
+    <div class="center">Comparer plaine · plateau · montagne</div>
+    <table class="mini">
+      <tr><th></th><th>🌾 Plaine</th><th>🏞️ Plateau</th><th>🏔️ Montagne</th></tr>
+      <tr><td><b>Surface</b></td><td>plate</td><td>ondulée</td><td>brisée, accidentée</td></tr>
+      <tr><td><b>Ligne d'horizon</b></td><td>plane, droite</td><td>ondulée</td><td>irrégulière, brisée</td></tr>
+      <tr><td><b>Vallées</b></td><td>larges, peu profondes, méandres</td><td>encaissées (U, V, gorges)</td><td>très profondes</td></tr>
+      <tr><td><b>Pente des versants</b></td><td>faible</td><td>forte</td><td>très forte</td></tr>
+      <tr><td><b>Plaine alluviale</b></td><td>large</td><td>réduite</td><td>très réduite</td></tr>
+      <tr><td><b>Altitude</b></td><td>basse (0-200 m)</td><td>moyenne</td><td>élevée</td></tr>
+    </table>
+  </div>
+
+  <!-- CARTE 6 Belgique -->
+  <div class="map">
+    <div class="num">CARTE 6 · LE RELIEF DE LA BELGIQUE (p. 7 + p. 11)</div>
+    <div class="center">🇧🇪 Nord bas · Sud haut</div>
+    <div class="branches">
+      <div class="br ex"><h3>🟢 Au nord</h3><ul><li>Relief de <b>plaines</b> (Flandre, côte). Altitudes basses.</li></ul></div>
+      <div class="br ex"><h3>🟢 Au sud</h3><ul><li>Relief de <b>plateaux</b> (Ardennes). Altitudes plus élevées.</li></ul></div>
+      <div class="br def"><h3>🔵 Altitudes à connaître</h3><ul>
+        <li>Signal de Botrange : <b>694 m</b> (point culminant)</li>
+        <li>Baraque de Fraiture : <b>652 m</b></li>
+        <li>Mont Kemmel : <b>156 m</b></li>
+        <li>Mont Saint-Aubert : <b>149 m</b></li></ul></div>
+      <div class="br cons"><h3>🔴 Piège</h3><ul><li>Le Mont Kemmel s'appelle « mont » mais ce <b>n'est pas une montagne</b> : 156 m seulement !</li></ul></div>
+    </div>
+  </div>
+
+  <!-- CARTE 7 représentations -->
+  <div class="map">
+    <div class="num">CARTE 7 · REPRÉSENTER LE RELIEF (p. 9-15)</div>
+    <div class="center">📐 Bloc-diagramme et courbes de niveau</div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 3 dimensions</h3><ul>
+        <li>Un relief a 3 dimensions : <b>longueur, largeur, hauteur</b>.</li>
+        <li><b>Bloc-diagramme</b> : dessin en <b>perspective</b> qui donne l'impression d'être en 3D.</li></ul></div>
+      <div class="br sol"><h3>🟣 Calculer avec l'échelle</h3><ul>
+        <li>Échelle <b>1 : 10 000</b> → 1 cm sur le dessin = 10 000 cm en vrai = <b>100 m</b>.</li>
+        <li>Ex. : 1,5 cm × 10 000 = 15 000 cm = <b>150 m</b>.</li>
+        <li>Rappel : 100 cm = 1 m · 100 000 cm = 1 km.</li></ul></div>
+      <div class="br def"><h3>🔵 Courbe de niveau</h3><ul>
+        <li><b>Ligne imaginaire</b> qui relie tous les points de <b>même altitude</b>.</li>
+        <li><b>Équidistance</b> : différence d'altitude entre 2 courbes voisines. Elle est la même sur toute la carte.</li>
+        <li>Altitude 0 en Belgique : le <b>niveau moyen des marées basses à Ostende</b>.</li></ul></div>
+      <div class="br cause"><h3>🟠 Lire les courbes</h3><ul>
+        <li>Courbes <b>rapprochées</b> → pente <b>forte</b>.</li>
+        <li>Courbes <b>espacées</b> → pente <b>faible</b>.</li>
+        <li>La plus petite courbe fermée au centre → le <b>sommet</b> (point le plus haut).</li></ul></div>
+      <div class="br sol"><h3>🟣 Faire un profil topographique</h3><ul>
+        <li>1. Tracer le trajet A-B sur la carte.</li>
+        <li>2. Poser une bande de papier : marquer chaque courbe croisée + son altitude.</li>
+        <li>3. Sur papier millimétré : distance en bas (horizontal), altitude à gauche (vertical).</li>
+        <li>4. Reporter les points, puis les relier par une ligne douce.</li></ul></div>
+    </div>
+    <div class="svgwrap" id="courbesResume"></div>
+  </div>
+
+  <!-- CARTE 8 vallées -->
+  <div class="map">
+    <div class="num">CARTE 8 · LES VALLÉES ET LE COURS D'EAU (p. 16-18)</div>
+    <div class="center">🌊 La vallée</div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 Définitions</h3><ul>
+        <li><b>Vallée</b> : creux plus ou moins profond dans lequel coule un cours d'eau.</li>
+        <li><b>Lit mineur</b> : là où l'eau coule <b>normalement</b>, tout le temps.</li>
+        <li><b>Lit majeur</b> : zone occupée par l'eau <b>pendant les crues</b>.</li>
+        <li><b>Berge</b> : bord du cours d'eau · <b>Alluvions</b> : dépôts du cours d'eau.</li></ul></div>
+      <div class="br cons"><h3>🔴 Le risque</h3><ul>
+        <li>S'installer dans le lit majeur = s'installer dans la rivière → risque d'être <b>inondé</b>.</li>
+        <li>Zones inondables = surtout les <b>fonds de vallées</b>.</li></ul></div>
+      <div class="br def"><h3>🔵 Le parcours</h3><ul>
+        <li><b>Amont</b> : partie entre un point donné et la <b>source</b>.</li>
+        <li><b>Aval</b> : partie entre un point donné et l'<b>embouchure</b>.</li>
+        <li><b>Affluent</b> : se jette dans un autre cours d'eau · <b>Confluent</b> : endroit où ils se rejoignent.</li></ul></div>
+      <div class="br sol"><h3>🟣 Rive gauche / droite</h3><ul>
+        <li>Je me place <b>dans le sens du courant</b> (je regarde vers l'aval).</li>
+        <li>À ma main gauche = <b>R.G.</b> · à ma main droite = <b>R.D.</b></li></ul></div>
+    </div>
+    <div class="link">La suite (dangers et atouts des vallées) est dans la <a href="geo-vallees.html">Partie 2</a>.</div>
+  </div>
+</section>
+<!-- ================= MÉTHODE ================= -->
+<section class="view" id="methode">
+  <h2>🧭 Ma méthode pour répondre</h2>
+  <div class="steps4">
+    <div class="s4 s1"><div class="sn">1</div><b>JE LIS</b><span>J'entoure le <b>verbe</b> de la consigne (Cite, Explique…) et je regarde : <b>singulier ou pluriel ?</b> Combien d'idées faut-il ?</span></div>
+    <div class="s4 s2"><div class="sn">2</div><b>JE RELIE</b><span>Quel <b>mot du cours</b> correspond à la question ? (crue, lit majeur, amont, affluent, limon…)</span></div>
+    <div class="s4 s3"><div class="sn">3</div><b>JE CHERCHE</b><span>Je trouve l'<b>indice dans le document</b> : un chiffre, un endroit de la carte, un objet de la photo.</span></div>
+    <div class="s4 s4b"><div class="sn">4</div><b>J'ÉCRIS</b><span>Une <b>phrase complète</b> = mot du cours + indice du document. Je relis : ai-je répondu à <b>toute</b> la question ?</span></div>
+  </div>
+
+  <h2>🔑 Que veut dire le verbe ?</h2>
+  <table class="mini">
+    <tr><th>Verbe</th><th>Ce que je dois faire</th></tr>
+    <tr><td><b>Cite</b> / Nomme</td><td>Je donne des noms, une liste. Pas besoin d'expliquer.</td></tr>
+    <tr><td><b>Décris</b></td><td>Je dis ce que je <b>vois</b> dans le document.</td></tr>
+    <tr><td><b>Explique</b> / Pourquoi</td><td>Je donne la <b>cause</b>. J'utilise « car », « parce que », « donc ».</td></tr>
+    <tr><td><b>Justifie</b></td><td>Je <b>prouve</b> ma réponse avec un indice du document ou du cours.</td></tr>
+    <tr><td><b>Localise</b> / Situe / Où</td><td>Je donne un <b>endroit</b> : pays, ville, rive, amont/aval, versant, plaine…</td></tr>
+    <tr><td><b>Compare</b></td><td>Je donne les <b>points communs</b> ET les <b>différences</b>.</td></tr>
+    <tr><td><b>Calcule</b></td><td>J'écris le calcul + le résultat + l'<b>unité</b> (m, m³/s…).</td></tr>
+  </table>
+
+  <h2>🚩 Mes 4 pièges</h2>
+  <ul class="check">
+    <li>❌ La question dit « <b>raisons</b> » et je donne <b>une seule</b> raison.</li>
+    <li>❌ La question demande un <b>pays</b> et je réponds une montagne ou une région.</li>
+    <li>❌ On me demande une <b>définition</b> et je donne une <b>cause</b> (« la crue, c'est quand il pleut » ✗).</li>
+    <li>❌ J'écris un mot seul au lieu d'une <b>phrase complète</b> avec la preuve.</li>
+  </ul>
+  <div class="tip">Maintenant entraîne-toi dans l'onglet <b>🧩 Entraînement</b> : des documents que tu n'as <b>jamais vus</b>, comme à l'examen.</div>
+</section>
+
+<!-- ================= ENTRAÎNEMENT GUIDÉ ================= -->
+<section class="view" id="guide">
+  <div class="progress"><small id="gtxt">0 document réussi</small><div class="bar"><div id="gbar"></div></div></div>
+  <div class="tip">Pour chaque document, remplis les <b>4 cases</b> de la méthode, puis clique « Voir la correction » et compare. <i>(Les documents sont inventés pour s'entraîner.)</i></div>
+  <div id="gList"></div>
+</section>
+
+<section class="view" id="erreurs">
+  <h2>🔍 Ce que Yassin doit corriger ou compléter (p. 3-18)</h2>
+  <div class="tip">J'ai relu ses réponses. Beaucoup sont justes 👍 (tableaux, calculs d'altitude, rives gauche/droite). Voici les points à <b>revoir</b>. <i>Il manque les p. 13-14 dans les photos.</i></div>
+
+  <div class="fix"><span class="pg">p.7</span><span class="q">En Belgique on retrouve un relief de … au nord et de … au sud.</span>
+    <div class="was">plateaux + plaine au nord, collines au sud</div>
+    <div class="good">Relief de <b>plaines au nord</b> et de <b>plateaux au sud</b>. Les altitudes montent du nord vers le sud.</div></div>
+
+  <div class="fix"><span class="pg">p.5</span><span class="q">Exemple de montagne vieille</span>
+    <div class="was">Kilimandjaro</div>
+    <div class="good">Le Kilimandjaro est un <b>volcan</b>, pas un massif ancien. Exemples de montagnes vieilles : <b>Vosges, Massif central, Oural</b>. (Montagne jeune : Everest/Himalaya ✓, Alpes.)</div></div>
+
+  <div class="fix"><span class="pg">p.5</span><span class="q">Synthèse : forme des vallées</span>
+    <div class="was">plaines : étroite + méandres · plateaux : large + méandres (la prof a mis une flèche)</div>
+    <div class="good">C'est l'inverse : <b>plaine → vallées larges</b>, peu profondes, avec méandres. <b>Plateau → vallées encaissées</b> (étroites, en U ou en V).</div></div>
+
+  <div class="fix"><span class="pg">p.6</span><span class="q">Photo 4 (un grand méandre au fond d'un canyon)</span>
+    <div class="was">montagne</div>
+    <div class="good">Un <b>canyon</b> creusé dans une surface plate en haut = <b>plateau</b> (comme le plateau du Colorado dans le cours). Indice : le dessus est <b>plat</b>, pas de sommets pointus.</div></div>
+
+  <div class="fix"><span class="pg">p.16</span><span class="q">Le lit majeur</span>
+    <div class="was">On provoque des inondations à cause de forte pluie = crue</div>
+    <div class="good">C'est une <b>définition</b> qui est demandée : le lit majeur est la <b>zone occupée par les eaux pendant les crues</b> (la zone inondable). Le lit mineur : là où l'eau coule <b>en permanence</b>.</div></div>
+
+  <div class="fix"><span class="pg">p.16</span><span class="q">L'amont / l'aval</span>
+    <div class="ok">Ces définitions ont été écrites en rouge (correction) : il faut les <b>apprendre</b>. Amont = entre un point donné et la <b>source</b>. Aval = entre un point donné et l'<b>embouchure</b>.</div></div>
+
+  <div class="fix"><span class="pg">p.18</span><span class="q">Combien d'affluents de droite le fleuve possède-t-il ?</span>
+    <div class="was">3</div>
+    <div class="good">À vérifier avec la prof : sur le schéma, je compte <b>2 affluents de rive droite</b> qui se jettent <b>directement</b> dans le fleuve (et 1 de rive gauche). Un petit cours d'eau qui se jette dans un affluent n'est <b>pas</b> un affluent du fleuve.</div></div>
+
+  <div class="fix"><span class="pg">p.3</span><span class="q">Qu'est-ce qu'un relief ?</span>
+    <div class="ok">Son idée est bonne. Version complète : le relief, ce sont les <b>irrégularités de la surface de la Terre</b> (ses formes : plaines, plateaux, montagnes).</div></div>
+
+  <div class="tip">📌 Même conseil que pour la partie 2 : quand on demande une <b>définition</b>, on dit <b>ce que c'est</b>, pas ce qui la provoque.</div>
+</section>
+
+<section class="view" id="exos">
+  <div class="progress"><small id="ptxt">0 exercice réussi</small><div class="bar"><div id="pbar"></div></div></div>
+  <div class="legend"><span class="chip c-def">Théorie</span><span class="chip c-cause">Pratique / application</span><span class="chip c-sol">Liens entre chapitres</span></div>
+  <div class="tip">Réponds d'abord <b>seul</b> (sur une feuille), puis clique « Voir la réponse ». Coche ✅ quand c'est juste.</div>
+  <div id="exList"></div>
+</section>
+<section class="view" id="check">
+  <h2>✅ Je suis prêt si je sais…</h2>
+  <ul class="check" id="checkList"></ul>
+  <div class="tip">🍽️ La prof propose des cours de <b>remédiation pendant le temps de midi</b> : demande-lui de vérifier les p. 13-15 (profil topographique) et l'exercice des affluents p. 18.</div>
+</section>
+</main>
+<footer><a href="index.html">⬅️ Retour à mes exercices</a> · <a href="geo-vallees.html">➡️ Partie 2 : les vallées</a> · <a href="geo-relief-imprimer.pdf">🖨️ Version à imprimer (PDF)</a><br>Résumé et exercices basés sur le cours de géographie 2<sup>e</sup> (Mme Moujtahid), p. 3-18.</footer>
+<script>
+// ---------- navigation ----------
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id===b.dataset.v));
+  window.scrollTo(0,0);
+});
+
+// ---------- dessins ----------
+function profils(labels){ // trois lignes d'horizon
+  const L = labels ? ['Plaine : plane, droite','Plateau : ondulée','Montagne : brisée'] : ['A','B','C'];
+  return `<svg viewBox="0 0 660 170" width="100%">
+   <path d="M10 120 L210 118 L210 160 L10 160Z" fill="#9fd08a"/>
+   <path d="M230 90 C260 70 290 70 320 90 S380 110 430 85 L430 160 L230 160Z" fill="#c9a77c"/>
+   <path d="M450 150 L490 60 L515 100 L550 25 L580 95 L605 55 L650 150 L650 160 L450 160Z" fill="#8a6d4a"/>
+   <path d="M543 40 L550 25 L557 40Z" fill="#fff"/>
+   <g font-size="${labels?14:22}" font-weight="800" fill="#1d3557"><text x="${labels?20:105}" y="${labels?105:105}">${L[0]}</text><text x="${labels?245:322}" y="${labels?60:60}">${L[1]}</text><text x="${labels?458:545}" y="${labels?18:18}">${L[2]}</text></g></svg>`;
+}
+function monts(){
+  return `<svg viewBox="0 0 660 150" width="100%">
+   <path d="M10 140 C60 60 110 60 150 100 C180 70 230 55 300 140Z" fill="#9c8360"/>
+   <text x="70" y="40" font-size="14" font-weight="800" fill="#1d3557">Vieille : arrondie, usée</text>
+   <path d="M360 140 L410 40 L440 90 L480 15 L515 80 L545 35 L590 110 L620 60 L650 140Z" fill="#6f5a43"/>
+   <path d="M471 32 L480 15 L489 32Z M538 49 L545 35 L552 49Z M403 54 L410 40 L417 54Z" fill="#fff"/>
+   <text x="380" y="148" font-size="14" font-weight="800" fill="#fff">Jeune : pointue, enneigée</text></svg>`;
+}
+function courbes(withText){
+  return `<svg viewBox="0 0 660 230" width="100%"><rect width="660" height="230" fill="#fbfaf5"/>
+   ${[0,1,2,3,4].map(i=>`<ellipse cx="${250+i*14}" cy="115" rx="${215-i*40}" ry="${100-i*18}" fill="none" stroke="#8a6d4a" stroke-width="1.6"/><text x="${38+i*54}" y="120" font-size="12" font-weight="700">${40+i*20}</text>`).join('')}
+   <text x="312" y="140" font-size="15" font-weight="800" fill="#d3344a">▲ sommet</text>
+   ${withText?`<g font-size="13" font-weight="800"><text x="470" y="40" fill="#e07a12">courbes serrées</text><text x="470" y="58" fill="#e07a12">= pente forte</text><text x="60" y="215" fill="#2f6fd6">à gauche : courbes espacées = pente faible</text><text x="470" y="200" fill="#1d3557">équidistance = 20 m</text></g>`:''}
+  </svg>`;
+}
+document.getElementById('profilsResume').innerHTML=profils(true);
+document.getElementById('montsResume').innerHTML=monts();
+document.getElementById('courbesResume').innerHTML=courbes(true);
+
+// ---------- exercices ----------
+const EX=[
+ {t:'th',titre:'A. Les définitions',qs:[
+  ['Que signifie le mot « géographie » ? Donne la définition.','<b>Géo</b> = Terre, <b>graphie</b> = décrire. C\'est la science qui étudie la Terre, ses paysages et les relations entre l\'homme et son environnement naturel.'],
+  ['Qu\'est-ce que le relief ? Cite les 3 formes de relief.','Les irrégularités (formes) de la surface de la Terre. Les 3 formes : <b>plaines, plateaux, montagnes</b>.'],
+  ['Définis une plaine (avec l\'altitude).','Une surface plane, peu ondulée, faiblement inclinée et peu élevée : <b>de 0 à 200 m</b>. Les cours d\'eau y coulent lentement et font des <b>méandres</b>.'],
+  ['Définis un plateau.','Des surfaces assez planes ou légèrement ondulées, de pentes variables, où les cours d\'eau coulent dans des <b>vallées encaissées</b> (en U, en V, gorges, canyons).'],
+  ['Définis une montagne.','Une région <b>élevée</b> au relief <b>accidenté</b>, découpée par des vallées profondes où coulent des <b>torrents</b>. Les pentes sont raides et longues.'],
+  ['Cite les 3 types de plaine et explique comment chacune s\'est formée.','<b>Érosion</b> : relief usé pendant des centaines de millions d\'années. <b>Alluviale</b> (sédimentaire) : dépôts du fleuve en couches (strates). <b>Littorale</b> (fluvio-marine) : dépôts au bord de la mer, par les fleuves et la mer.'],
+  ['Qu\'est-ce qu\'une courbe de niveau ? Et l\'équidistance ?','Courbe de niveau : ligne imaginaire qui relie tous les points de <b>même altitude</b>. Équidistance : <b>différence d\'altitude entre deux courbes</b> voisines ; elle est la même sur toute la carte.'],
+  ['Quel est le point de référence (altitude 0) en Belgique ?','Le <b>niveau moyen des marées basses à Ostende</b>.'],
+  ['Différence entre montagne vieille et montagne jeune ? Donne un exemple de chaque.','<b>Vieille</b> : 400-250 millions d\'années, formes arrondies, sommets usés (ex. : Vosges, Oural). <b>Jeune</b> : environ 70 millions d\'années, sommets pointus souvent enneigés (ex. : Alpes, Himalaya/Everest).'],
+ ]},
+ {t:'pr',titre:'B. Lire et calculer',qs:[
+  ['Bloc-diagramme à l\'échelle 1 : 10 000. Un plateau mesure 2,3 cm de haut sur le dessin. Quelle est son altitude ?','2,3 × 10 000 = 23 000 cm = <b>230 m</b>.'],
+  ['À l\'échelle 1 : 10 000, une vallée est à 0,6 cm de la ligne de base. Son altitude ? Quelle est la différence avec le plateau de la question précédente ?','0,6 × 10 000 = 6 000 cm = <b>60 m</b>. Différence : 230 − 60 = <b>170 m</b>.'],
+  ['Sur une carte, les courbes portent les altitudes 40, 60, 80, 100. Quelle est l\'équidistance ? Quelle est l\'altitude de la courbe suivante ?','Équidistance = <b>20 m</b>. Courbe suivante : <b>120 m</b>.'],
+  ['Sur une carte, à l\'est d\'une colline les courbes sont très serrées, à l\'ouest elles sont espacées. Par quel côté est-il plus facile de monter ? Pourquoi ?','Par l\'<b>ouest</b> : les courbes sont espacées, donc la <b>pente est faible</b>. À l\'est, courbes serrées = pente forte.'],
+  ['Où se trouve le sommet d\'une colline sur une carte à courbes de niveau ?','Au centre de la <b>plus petite courbe fermée</b> (celle qui a l\'altitude la plus haute).'],
+  ['Explique en 4 étapes comment faire un profil topographique entre A et B.','1) Tracer A-B. 2) Poser une bande de papier et marquer chaque courbe croisée avec son altitude. 3) Sur papier millimétré : distance à l\'horizontale, altitude à la verticale. 4) Reporter les points et les relier.'],
+ ]},
+ {t:'pr',titre:'C. Reconnaître le relief',qs:[
+  ['Une ligne d\'horizon est <b>droite</b>, la plaine alluviale est <b>large</b>, la pente des versants est <b>faible</b>. Quel relief ?','Une <b>plaine</b>.'],
+  ['On voit une surface plate en haut, et une rivière qui coule tout au fond d\'un canyon très profond. Quel relief ? Donne un exemple réel.','Un <b>plateau</b> (vallée encaissée). Ex. : le plateau du <b>Colorado</b>.'],
+  ['Des sommets pointus et enneigés, des torrents, des pentes très raides. Quel relief ? Montagne jeune ou vieille ?','Une <b>montagne jeune</b> (ex. : Alpes).'],
+  ['Pourquoi dit-on qu\'il n\'y a pas de montagnes en Belgique, alors qu\'il y a le « Mont » Kemmel ?','Le point le plus haut (Signal de Botrange) ne fait que <b>694 m</b> et se trouve sur un <b>plateau</b>. Le Mont Kemmel fait <b>156 m</b> : c\'est une petite colline, pas une montagne.'],
+  ['Décris le relief de la Belgique du nord au sud.','Au <b>nord</b> : des <b>plaines</b> (altitudes basses). Au <b>sud</b> : des <b>plateaux</b> (Ardennes), plus élevés. Point culminant : Signal de Botrange, 694 m.'],
+  ['Classe du plus haut au plus bas : Mont Kemmel, Signal de Botrange, Mont Saint-Aubert, Baraque de Fraiture.','Botrange (694 m) → Baraque de Fraiture (652 m) → Kemmel (156 m) → Saint-Aubert (149 m).'],
+ ]},
+ {t:'li',titre:'D. Relier les chapitres',qs:[
+  ['Pourquoi les cours d\'eau font-ils des méandres dans les plaines, mais sont des torrents en montagne ?','Dans la plaine la pente est <b>faible</b> : l\'eau coule <b>lentement</b> et serpente (méandres). En montagne la pente est <b>forte</b> : l\'eau coule <b>vite</b> (torrent).'],
+  ['Sur une carte à courbes de niveau, comment reconnais-tu le fond d\'une vallée où il y a un risque d\'inondation ?','C\'est la zone <b>la plus basse</b>, près du cours d\'eau, où les courbes sont <b>espacées</b> (plat) : la plaine alluviale, le <b>lit majeur</b>.'],
+  ['Dans quel type de relief trouve-t-on les plus larges plaines alluviales ? Pourquoi est-ce important pour l\'homme (partie 2) ?','Dans les <b>plaines</b>. C\'est plat et fertile : l\'homme y construit et cultive… mais c\'est aussi la zone <b>inondable</b>.'],
+  ['Le Signal de Botrange est sur un plateau. Les vallées de ce plateau sont-elles larges ou encaissées ? Donne un exemple de rivière (partie 2).','<b>Encaissées</b> : sur un plateau, les cours d\'eau creusent des vallées étroites. Ex. : la <b>Semois</b> dans les Ardennes.'],
+ ]},
+];
+let doneSet=new Set(); try{doneSet=new Set(JSON.parse(localStorage.getItem('geoReliefDone')||'[]'));}catch(e){}
+const total=EX.reduce((n,b)=>n+b.qs.length,0);
+function updateBar(){const n=doneSet.size;document.getElementById('pbar').style.width=(100*n/total)+'%';document.getElementById('ptxt').textContent=`${n} / ${total} exercices réussis`+(n===total?' 🎉 Bravo !':'');}
+let qnum=0,html='';
+EX.forEach((b,bi)=>{const cls={th:'t-th',pr:'t-pr',li:'t-li'}[b.t],lab={th:'Théorie',pr:'Pratique',li:'Liens'}[b.t];
+ html+=`<div class="ex-block"><h3><span class="type ${cls}">${lab}</span>${b.titre}</h3>`;
+ b.qs.forEach((q,qi)=>{qnum++;const id=`q${bi}_${qi}`;
+  html+=`<div class="qa"><div class="qn">${qnum}. ${q[0]}</div><button class="show" data-id="${id}">👀 Voir la réponse</button>
+  <label class="done"><input type="checkbox" data-id="${id}" ${doneSet.has(id)?'checked':''}> Réussi ✅</label><div class="ans" id="a_${id}">${q[1]}</div></div>`;});
+ html+='</div>';});
+document.getElementById('exList').innerHTML=html;
+document.querySelectorAll('button.show').forEach(btn=>btn.onclick=()=>{const a=document.getElementById('a_'+btn.dataset.id);a.classList.toggle('on');btn.textContent=a.classList.contains('on')?'🙈 Cacher':'👀 Voir la réponse';});
+document.querySelectorAll('.qa input[type=checkbox]').forEach(c=>c.onchange=()=>{c.checked?doneSet.add(c.dataset.id):doneSet.delete(c.dataset.id);try{localStorage.setItem('geoReliefDone',JSON.stringify([...doneSet]));}catch(e){}updateBar();});
+updateBar();
+
+// ---------- entraînement guidé ----------
+function colline(){
+  let s=`<svg viewBox="0 0 640 260" width="100%"><rect width="640" height="260" fill="#fbfaf5"/>`;
+  const rx=[260,215,165,115,70,30], alt=[100,125,150,175,200,225];
+  rx.forEach((r,i)=>{const cx=330+(i*12); s+=`<ellipse cx="${cx}" cy="130" rx="${r}" ry="${r*0.42}" fill="none" stroke="#8a6d4a" stroke-width="1.6"/><text x="${cx-r+4}" y="126" font-size="11" font-weight="700">${alt[i]}</text>`;});
+  s+=`<g font-size="18" font-weight="800"><text x="95" y="60" fill="#2f6fd6">Ouest</text><text x="560" y="60" fill="#2f6fd6">Est</text>
+  <circle cx="400" cy="130" r="6" fill="#d3344a"/><text x="410" y="125" fill="#d3344a">S</text>
+  <circle cx="127" cy="130" r="6" fill="#1d3557"/><text x="108" y="155">P</text></g></svg>`;
+  return s;
+}
+function profilChoix(){
+  return `<div style="font-size:.92rem">Sur une carte, le trajet A → B croise les courbes : <b>50 · 60 · 70 · 80 · 70 · 60</b> (dans cet ordre, à distances égales).</div>
+  <svg viewBox="0 0 660 145" width="100%">
+   <g fill="#c9a77c" stroke="#5a3a12"><path d="M10 120 L10 105 L50 90 L90 75 L130 60 L170 75 L210 90 L210 120Z"/><path d="M240 120 L240 105 L280 60 L320 75 L360 90 L400 105 L440 115 L440 120Z"/><path d="M470 120 L470 105 L510 90 L550 75 L590 60 L630 50 L630 120Z"/></g>
+   <g font-size="20" font-weight="800" fill="#1d3557"><text x="105" y="142">a</text><text x="335" y="142">b</text><text x="545" y="142">c</text></g></svg>`;
+}
+function bloc(){
+  return `<svg viewBox="0 0 640 220" width="100%">
+   <path d="M40 190 L40 70 L200 70 L250 150 L330 150 L380 90 L560 90 L560 190Z" fill="#c9a77c" stroke="#5a3a12"/>
+   <line x1="20" y1="190" x2="600" y2="190" stroke="#1d3557" stroke-width="2"/><text x="420" y="210" font-size="13" font-weight="700">ligne de base (0 m)</text>
+   <line x1="120" y1="70" x2="120" y2="190" stroke="#d3344a" stroke-dasharray="5 4"/><text x="128" y="130" font-size="14" font-weight="800" fill="#d3344a">2,4 cm</text>
+   <line x1="290" y1="150" x2="290" y2="190" stroke="#d3344a" stroke-dasharray="5 4"/><text x="298" y="175" font-size="14" font-weight="800" fill="#d3344a">0,8 cm</text>
+   <line x1="470" y1="90" x2="470" y2="190" stroke="#d3344a" stroke-dasharray="5 4"/><text x="478" y="140" font-size="14" font-weight="800" fill="#d3344a">2 cm</text>
+   <g font-size="16" font-weight="800" fill="#1d3557"><text x="90" y="60">X</text><text x="280" y="140">Y</text><text x="460" y="80">Z</text></g>
+   <text x="40" y="25" font-size="14" font-weight="800">Échelle 1 : 10 000</text></svg>`;
+}
+const GD=[
+ {titre:'Document 1 · Trois lignes d\'horizon',doc:()=>profils(false),q:'Nomme le relief de A, B et C. Justifie chaque réponse avec la forme de la ligne d\'horizon.',
+  c:['« Nomme » + « Justifie » : 3 reliefs + 3 preuves.','Ligne d\'horizon : <b>plane/droite</b> = plaine, <b>ondulée</b> = plateau, <b>brisée</b> = montagne.','A est droite et basse ; B monte et descend doucement ; C a des pics pointus.','A = <b>plaine</b> (ligne droite, plate). B = <b>plateau</b> (ligne ondulée). C = <b>montagne</b> (ligne brisée, sommets pointus, neige).']},
+ {titre:'Document 2 · Une colline en courbes de niveau',doc:colline,q:'a) Quelle est l\'équidistance ? b) Quelle est l\'altitude du sommet S environ ? c) De quel côté la pente est-elle la plus forte ? Justifie. d) Quelle est l\'altitude du point P ?',
+  c:['4 questions ; pour c) il faut une <b>preuve</b>.','<b>Équidistance</b> ; <b>courbes serrées = pente forte</b> ; sommet = plus petite courbe.','Les nombres 100, 125, 150… ; les courbes sont plus serrées du côté <b>ouest</b> ou <b>est</b> ? (regarde l\'écart).','a) 125 − 100 = <b>25 m</b>. b) Le sommet est dans la courbe 225 → <b>un peu plus de 225 m</b>. c) À l\'<b>est</b> : les courbes y sont plus <b>rapprochées</b>. d) P est sur la courbe <b>125 m</b>.']},
+ {titre:'Document 3 · Choisir le bon profil',doc:profilChoix,q:'Quel profil (a, b ou c) correspond au trajet A → B ? Explique ton choix.',
+  c:['« Quel » + « Explique » : un choix + une raison.','<b>Profil topographique</b> : on monte quand l\'altitude augmente, on descend quand elle diminue.','50 → 80 : ça <b>monte</b> 3 fois, puis 80 → 60 : ça <b>descend</b> 2 fois.','Le profil <b>a</b> : il monte de 50 à 80 m puis redescend jusqu\'à 60 m. Le profil b monte trop vite puis descend jusqu\'en bas ; le profil c ne fait que monter.']},
+ {titre:'Document 4 · Un bloc-diagramme',doc:bloc,q:'Calcule l\'altitude de X, Y et Z. Ensuite, dis quels points sont sur un plateau et lequel est dans la vallée.',
+  c:['« Calcule » : calcul + résultat + unité, pour <b>3</b> points.','<b>Échelle</b> 1 : 10 000 → 1 cm = 100 m ; plateau (haut, plat) / vallée (creux).','Les mesures 2,4 cm, 0,8 cm, 2 cm.','X : 2,4 × 10 000 = 24 000 cm = <b>240 m</b>. Y : 0,8 × 10 000 = 8 000 cm = <b>80 m</b>. Z : 2 × 10 000 = 20 000 cm = <b>200 m</b>. X et Z sont sur des <b>plateaux</b>, Y est dans la <b>vallée</b>.']},
+ {titre:'Document 5 · Deux montagnes',doc:monts,q:'Laquelle est une montagne jeune ? Laquelle est vieille ? Justifie avec 2 indices pour chacune.',
+  c:['« Justifie avec 2 indices » : 2 preuves × 2 montagnes.','Vieille : <b>arrondie, usée, érodée</b>, 400-250 Ma. Jeune : <b>pointue, enneigée</b>, ~70 Ma.','Gauche : formes rondes, basses. Droite : pics, neige.','À gauche : montagne <b>vieille</b> (formes arrondies, sommets usés par l\'érosion). À droite : montagne <b>jeune</b> (sommets pointus en pics, enneigés).']},
+ {titre:'Document 6 · Un texte de géographe',doc:()=>`<div class="tip" style="background:#fff">📰 <i>« Cette région est au bord de la mer. Elle est très plate et très basse, parfois à 2 ou 3 m d'altitude. Son sol a été formé petit à petit par la boue apportée par les fleuves et par la mer. »</i></div>`,q:'De quel type de relief et de quel type précis s\'agit-il ? Justifie.',
+  c:['2 choses : le <b>relief</b> + le <b>type</b> précis ; + une preuve.','Plaine (0-200 m) ; 3 types : érosion, alluviale, <b>littorale (fluvio-marine)</b>.','« très plate », « 2 ou 3 m », « au bord de la mer », « fleuves et mer ».','C\'est une <b>plaine</b> (plate, basse : 2-3 m) et plus précisément une <b>plaine littorale (fluvio-marine)</b>, car elle est au bord de la mer et formée par les dépôts des fleuves <b>et</b> de la mer.']},
+ {titre:'Document 7 · Un tableau d\'altitudes',doc:()=>`<table class="mini"><tr><th>Lieu (inventé)</th><th>Altitude</th></tr><tr><td>Village de Hautbois</td><td>540 m</td></tr><tr><td>Ville de Bassecour</td><td>8 m</td></tr><tr><td>Bourg de Moyenval</td><td>130 m</td></tr></table><p style="font-size:.92rem">Ces trois lieux sont en Belgique.</p>`,
+  q:'Lequel est probablement au nord du pays, lequel au sud ? Justifie avec le relief de la Belgique.',
+  c:['« Justifie » : utiliser ce qu\'on sait du relief belge.','Belgique : <b>plaines au nord</b> (bas), <b>plateaux au sud</b> (haut, Ardennes).','540 m (haut), 8 m (très bas), 130 m (moyen).','Bassecour (8 m) est sans doute au <b>nord</b> : c\'est la région des <b>plaines</b>, basses. Hautbois (540 m) est au <b>sud</b>, sur le <b>plateau</b> des Ardennes. Moyenval (130 m) est entre les deux.']},
+ {titre:'Document 8 · Trouve l\'erreur (1)',doc:()=>`<div class="tip" style="background:#fff">Question : <b>Explique</b> ce qu'est une courbe de niveau.<br>Réponse d'un élève : <i>« C'est quand la pente est forte. »</i></div>`,q:'Qu\'est-ce qui ne va pas ? Corrige.',
+  c:['On demande une <b>définition</b>.','<b>Courbe de niveau</b> = ligne qui relie les points de même altitude.','L\'élève parle des courbes <b>serrées</b>, pas de ce qu\'est une courbe.','Une courbe de niveau est une <b>ligne imaginaire qui relie tous les points de même altitude</b>. (Quand elles sont serrées, la pente est forte : c\'est une autre information.)']},
+ {titre:'Document 9 · Trouve l\'erreur (2)',doc:()=>`<div class="tip" style="background:#fff">Question : Décris le relief de la Belgique.<br>Réponse d'un élève : <i>« Il y a des montagnes dans les Ardennes, comme le Signal de Botrange. »</i></div>`,q:'Qu\'est-ce qui ne va pas ? Corrige.',
+  c:['« Décris » : dire ce qu\'il y a, au nord et au sud.','Pas de <b>montagnes</b> en Belgique ; Botrange = 694 m = <b>plateau</b>.','« montagnes » est faux ; il manque le nord.','Il n\'y a <b>pas de montagnes</b> en Belgique. Au <b>nord</b> il y a des <b>plaines</b>, au <b>sud</b> des <b>plateaux</b> (Ardennes), avec le point le plus haut : le Signal de Botrange (694 m).']},
+ {titre:'Document 10 · Trouve l\'erreur (3)',doc:()=>`<div class="tip" style="background:#fff">Question : Donne un exemple de montagne vieille.<br>Réponse d'un élève : <i>« L'Everest. »</i></div>`,q:'Qu\'est-ce qui ne va pas ? Corrige.',
+  c:['On demande une montagne <b>vieille</b>.','Vieille = arrondie, usée ; jeune = pointue, enneigée.','L\'Everest est très haut et pointu, dans l\'Himalaya.','L\'Everest est une montagne <b>jeune</b> (Himalaya). Exemple de montagne vieille : les <b>Vosges</b>, le <b>Massif central</b>, l\'<b>Oural</b>.']},
+];
+const LAB=['1. Je lis : verbe, combien d\'idées ?','2. Je relie : quel mot du cours ?','3. Je cherche : quel indice dans le document ?','4. J\'écris ma réponse (phrase complète)'];
+let gDone=new Set(); try{gDone=new Set(JSON.parse(localStorage.getItem('geoReliefG')||'[]'));}catch(e){}
+function gBar(){const n=gDone.size;document.getElementById('gbar').style.width=(100*n/GD.length)+'%';document.getElementById('gtxt').textContent=`${n} / ${GD.length} documents réussis`+(n===GD.length?' 🎉':'');}
+document.getElementById('gList').innerHTML=GD.map((g,i)=>`<div class="ex-block"><h3><span class="type t-pr">Pratique</span>${g.titre}</h3>
+ <div class="svgwrap">${g.doc()}</div><div class="qn" style="font-weight:800;margin:8px 0">❓ ${g.q}</div>
+ ${LAB.map((l,k)=>`<div class="stepbox s${k+1}b"><label>${l}</label><textarea rows="${k===3?3:1}"></textarea><div class="ans" id="g${i}_${k}">${g.c[k]}</div></div>`).join('')}
+ <button class="show gshow" data-i="${i}">👀 Voir la correction</button>
+ <label class="done" style="display:inline-flex;gap:6px;margin-left:10px"><input type="checkbox" class="gck" data-i="${i}" ${gDone.has(i)?'checked':''}> Réussi ✅</label></div>`).join('');
+document.querySelectorAll('.gshow').forEach(b=>b.onclick=()=>{const i=b.dataset.i;let on;for(let k=0;k<4;k++){const a=document.getElementById(`g${i}_${k}`);a.classList.toggle('on');on=a.classList.contains('on');}b.textContent=on?'🙈 Cacher la correction':'👀 Voir la correction';});
+document.querySelectorAll('.gck').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?gDone.add(i):gDone.delete(i);try{localStorage.setItem('geoReliefG',JSON.stringify([...gDone]));}catch(e){}gBar();});
+gBar();
+
+// ---------- checklist ----------
+const CK=['définir géographie, relief, plaine, plateau, montagne',
+ 'donner l\'altitude d\'une plaine (0-200 m) et expliquer les méandres',
+ 'citer et expliquer les 3 types de plaine',
+ 'comparer montagne vieille / jeune avec des exemples',
+ 'remplir le tableau de synthèse (surface, vallées, pente, altitude)',
+ 'reconnaître un relief sur une photo ou une ligne d\'horizon',
+ 'décrire le relief de la Belgique (plaines au nord, plateaux au sud) + les 4 altitudes',
+ 'calculer une altitude avec l\'échelle d\'un bloc-diagramme',
+ 'définir courbe de niveau, équidistance, altitude 0 (Ostende)',
+ 'lire des courbes : pente forte / faible, sommet',
+ 'faire un profil topographique',
+ 'définir vallée, lit mineur, lit majeur, amont, aval, rives',
+ 'appliquer ma méthode en 4 étapes sur un document nouveau'];
+let ck=new Set(); try{ck=new Set(JSON.parse(localStorage.getItem('geoReliefCk')||'[]'));}catch(e){}
+document.getElementById('checkList').innerHTML=CK.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck.has(i)?'checked':''}> ${t}</label></li>`).join('');
+document.querySelectorAll('#checkList input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?ck.add(i):ck.delete(i);try{localStorage.setItem('geoReliefCk',JSON.stringify([...ck]));}catch(e){}});
+</script>
+</body>
+</html>

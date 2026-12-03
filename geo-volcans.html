@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Géo – Les volcans (p.29-35) · Yassin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --ink:#1f2430; --muted:#5d6473; --card:#fff; --line:#e3ded2;
+  --def:#2f6fd6; --def-bg:#e8f0fd;      /* bleu = définitions */
+  --ex:#1f9a5b; --ex-bg:#e5f6ec;        /* vert = exemples / lieux */
+  --cause:#e07a12; --cause-bg:#fdf0e1;  /* orange = causes */
+  --cons:#d3344a; --cons-bg:#fce8eb;    /* rouge = conséquences / dangers */
+  --sol:#7b4fc9; --sol-bg:#f0eafb;      /* violet = solutions / actions de l'homme */
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{background:#1d3557;color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:1.35rem;line-height:1.25}
+header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px;background:#1d3557;overflow-x:auto}
+nav button{flex:1 0 auto;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;font-size:.92rem;background:#2c4a72;color:#cfe0ff;cursor:pointer}
+nav button.on{background:#ffd166;color:#1d3557}
+main{max-width:980px;margin:0 auto;padding:14px}
+section.view{display:none} section.view.on{display:block}
+h2{font-size:1.25rem;margin:22px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.c-def{background:var(--def-bg);color:var(--def)} .c-ex{background:var(--ex-bg);color:var(--ex)}
+.c-cause{background:var(--cause-bg);color:var(--cause)} .c-cons{background:var(--cons-bg);color:var(--cons)}
+.c-sol{background:var(--sol-bg);color:var(--sol)}
+.tip{background:#fff8dc;border:2px dashed #e6c35c;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+
+/* ---- carte mentale ---- */
+.map{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 18px;margin:0 0 22px;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.map .num{font-size:.8rem;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.center{display:block;width:fit-content;max-width:100%;margin:6px auto 16px;background:#1d3557;color:#fff;font-weight:800;font-size:1.1rem;padding:10px 20px;border-radius:999px;text-align:center;position:relative}
+.center small{display:block;font-weight:600;font-size:.8rem;opacity:.8}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;position:relative}
+.br{border-radius:16px;padding:10px 12px;border:2px solid;position:relative}
+.br h3{margin:0 0 6px;font-size:1rem;display:flex;align-items:center;gap:6px}
+.br ul{margin:0;padding-left:18px} .br li{margin:3px 0}
+.br.def{border-color:var(--def);background:var(--def-bg)} .br.def h3{color:var(--def)}
+.br.ex{border-color:var(--ex);background:var(--ex-bg)} .br.ex h3{color:var(--ex)}
+.br.cause{border-color:var(--cause);background:var(--cause-bg)} .br.cause h3{color:var(--cause)}
+.br.cons{border-color:var(--cons);background:var(--cons-bg)} .br.cons h3{color:var(--cons)}
+.br.sol{border-color:var(--sol);background:var(--sol-bg)} .br.sol h3{color:var(--sol)}
+b.k{background:#fff;border-radius:6px;padding:0 4px}
+.link{margin-top:12px;font-size:.92rem;background:#eef3f8;border-left:5px solid #1d3557;border-radius:8px;padding:8px 10px}
+.link::before{content:"🔗 Lien : ";font-weight:800}
+
+/* chaîne cause → conséquence */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.chain span{border-radius:12px;padding:6px 10px;font-weight:700;font-size:.92rem}
+.chain i{font-style:normal;font-weight:800;color:var(--muted)}
+
+/* schéma */
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0}
+svg text{font-family:Nunito,sans-serif}
+
+/* corrections */
+.fix{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.fix .pg{display:inline-block;background:#1d3557;color:#fff;border-radius:8px;padding:1px 8px;font-weight:800;font-size:.82rem;margin-right:6px}
+.fix .q{font-weight:800}
+.fix .was{color:var(--cons);margin:6px 0 2px}
+.fix .was::before{content:"✗ Il a écrit : ";font-weight:800}
+.fix .good{color:var(--ex);margin:2px 0}
+.fix .good::before{content:"✓ À retenir : ";font-weight:800}
+.fix .ok{color:var(--def)}
+.fix .ok::before{content:"👍 ";}
+
+/* exercices */
+.ex-block{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0}
+.ex-block h3{margin:0 0 4px;font-size:1.05rem}
+.type{display:inline-block;font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.t-th{background:var(--def-bg);color:var(--def)} .t-pr{background:var(--cause-bg);color:var(--cause)} .t-li{background:var(--sol-bg);color:var(--sol)}
+.qa{border-top:1px dashed var(--line);padding:10px 0 6px}
+.qa:first-of-type{border-top:0}
+.qa .qn{font-weight:700}
+.qa label.done{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);margin-right:10px;cursor:pointer}
+button.gshow,.qa button.show{border:0;background:#1d3557;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;margin-top:6px}
+.ans{display:none;background:var(--ex-bg);border-left:5px solid var(--ex);border-radius:10px;padding:8px 10px;margin-top:8px}
+.ans.on{display:block}
+.progress{position:sticky;top:60px;z-index:4;background:var(--bg);padding:6px 0}
+.bar{height:12px;border-radius:999px;background:#e5e0d3;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,#1f9a5b,#ffd166);width:0;transition:width .3s}
+.progress small{font-weight:700;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+table.mini td,table.mini th{border:1px solid var(--line);padding:5px 7px;text-align:left}
+table.mini th{background:#f2efe6}
+.check li{margin:6px 0}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.s4{border-radius:16px;padding:12px;border:2px solid;display:flex;flex-direction:column;gap:4px}
+.s4 b{font-size:1.05rem}.s4 span{font-size:.95rem}
+.sn{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.s1{border-color:var(--def);background:var(--def-bg)}.s1 .sn{background:var(--def)}
+.s2{border-color:var(--sol);background:var(--sol-bg)}.s2 .sn{background:var(--sol)}
+.s3{border-color:var(--cause);background:var(--cause-bg)}.s3 .sn{background:var(--cause)}
+.s4b{border-color:var(--ex);background:var(--ex-bg)}.s4b .sn{background:var(--ex)}
+.stepbox{border-left:6px solid;border-radius:10px;padding:6px 10px;margin:8px 0;background:#fafafa}
+.stepbox label{display:block;font-weight:800;font-size:.9rem}
+.stepbox textarea{width:100%;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:4px}
+.s1b{border-color:var(--def)}.s2b{border-color:var(--sol)}.s3b{border-color:var(--cause)}.s4bb,.stepbox.s4b{border-color:var(--ex);background:#fafafa}
+.parts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.parts a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:.85rem;padding:7px 10px;border-radius:10px;background:#2c4a72;color:#cfe0ff}.parts a.on{background:#fff;color:#1d3557}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+
+
+.rule{background:#fff;border:2px solid #1d3557;border-radius:16px;padding:10px 14px;margin:10px 0}
+.v-lava{--c:#d3344a}
+@media print{nav,.progress,button.show{display:none} section.view{display:block} .ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌋 Les volcans : vivre dangereusement ?</h1>
+  <p>Géographie 2<sup>e</sup> · Cours p. 29 → 35 · Pour le Bilan de décembre · Révision de Yassin</p>
+  <div class="parts"><a href="geo-relief.html">Partie 1 · Le relief</a><a href="geo-vallees.html">Partie 2 · Les vallées</a><a class="on" href="geo-volcans.html">Partie 3 · Les volcans</a></div>
+</header>
+<nav>
+  <button data-v="resume" class="on">🧠 Résumé</button>
+  <button data-v="methode">🧭 Méthode</button>
+  <button data-v="exos">✏️ Exercices</button>
+  <button data-v="guide">🧩 Entraînement</button>
+  <button data-v="check">✅ Avant le Bilan</button>
+</nav>
+<main>
+
+<section class="view on" id="resume">
+  <div class="tip">⚠️ Ce résumé suit tes pages 29 à 35. Les <b>documents 20 à 43</b> du fichier documentaire n'étaient pas dans les photos : si ta prof dit autre chose en classe, <b>crois ta prof</b> et corrige ici.</div>
+  <div class="legend">
+    <span class="chip c-def">🔵 Définitions</span><span class="chip c-ex">🟢 Exemples / lieux</span><span class="chip c-cause">🟠 Causes</span><span class="chip c-cons">🔴 Dangers</span><span class="chip c-sol">🟣 Ce que fait l'homme</span>
+  </div>
+
+  <div class="map">
+    <div class="num">CARTE 1 · QU'EST-CE QU'UN VOLCAN ? (p. 29)</div>
+    <div class="center">🌋 Le volcan, « violent et méchant »… mais utile<small>(texte « Qui suis-je ? »)</small></div>
+    <div class="branches">
+      <div class="br cons"><h3>🔴 Il peut…</h3><ul><li>casser les <b>maisons</b>, abîmer les <b>routes</b>, détruire les <b>cultures</b>, tuer des gens.</li></ul></div>
+      <div class="br ex"><h3>🟢 Mais aussi…</h3><ul><li>Il a craché beaucoup de <b>gaz</b> quand la Terre était jeune → la <b>vie</b> (eau, air, plantes, animaux).</li><li>Il y en a partout : sur les terres, <b>sous les mers</b>. Grands comme des <b>montagnes</b>, petits comme des <b>collines</b>. Certains <b>fument</b> presque tout le temps, d'autres <b>dorment</b> longtemps.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="num">CARTE 2 · D'OÙ VIENNENT LES VOLCANS ? (p. 29-30)</div>
+    <div class="center">La Terre comparée à une pêche 🍑</div>
+    <div class="svgwrap" id="earth"></div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 Les couches de la Terre</h3><ul>
+        <li><b>Écorce terrestre</b> = la <b>peau</b> de la pêche (couche fine, solide).</li>
+        <li><b>Manteau</b> = la <b>chair</b> de la pêche. Roches chaudes qui bougent lentement : les <b>courants de convection</b>.</li>
+        <li><b>Noyau liquide</b> + <b>noyau solide</b> = le <b>noyau</b> de la pêche (au centre).</li></ul></div>
+      <div class="br cause"><h3>🟠 La dérive des continents</h3><ul>
+        <li>Il y a 340 millions d'années, les continents étaient <b>réunis</b>. Ils se sont <b>séparés</b> et ont <b>bougé</b> (250 ; 135 ; 65 millions d'années ; aujourd'hui ; et dans 50 millions d'années).</li>
+        <li>Ce phénomène <b>existe toujours</b> : l'écorce est coupée en <b>plaques tectoniques</b> qui bougent lentement, poussées par les courants de convection. Il continuera.</li></ul></div>
+      <div class="br ex"><h3>🟢 Les liens à retenir</h3><ul>
+        <li><b>Tremblements de terre</b> + <b>volcans</b> se trouvent surtout là où les plaques se <b>rencontrent</b> ou s'<b>écartent</b> (aux <b>limites des plaques</b>).</li>
+        <li>Les plaques bougent → les roches se cassent ou fondent → <b>séismes</b> et <b>éruptions</b>.</li></ul></div>
+    </div>
+    <div class="link">Avec le <b>relief (partie 1)</b> : les <b>montagnes</b> aussi se forment quand les plaques se rapprochent. Avec l'<b>histoire</b> : les cartes anciennes et la forme des continents.</div>
+  </div>
+
+  <div class="map">
+    <div class="num">CARTE 3 · LA FORMATION D'UN VOLCAN (p. 30)</div>
+    <div class="center">Du magma à la montagne</div>
+    <div class="chain">
+      <span class="c-def">1. Le <b>magma</b> (roches fondues) s'accumule dans la <b>chambre magmatique</b></span><i>→</i>
+      <span class="c-cause">2. Sous la pression, il <b>monte</b> par la <b>cheminée</b></span><i>→</i>
+      <span class="c-cons">3. Il sort par le <b>cratère</b> : <b>lave</b>, <b>cendres</b>, <b>gaz</b></span><i>→</i>
+      <span class="c-ex">4. Les dépôts s'empilent : le <b>cône</b> grandit</span>
+    </div>
+    <div class="svgwrap" id="v3"></div>
+  </div>
+
+  <div class="map">
+    <div class="num">CARTE 4 · LES DEUX TYPES DE VOLCANS (p. 31-32)</div>
+    <div class="center">Effusif ou explosif ?</div>
+    <div class="svgwrap" id="plates"></div>
+    <div class="branches">
+      <div class="br ex"><h3>🟢 Volcan EFFUSIF</h3><ul>
+        <li>Zone d'<b>écartement</b> des plaques.</li>
+        <li>La lave <b>coule</b> (coulées, fontaines de lave) : éruption plutôt <b>calme</b>, pente douce.</li>
+        <li>Exemple : le <b>Piton de la Fournaise</b> (île de la <b>Réunion</b>), éruption du 2 avril 2007 : fissure à basse altitude, fontaines de lave dans l'océan, gaz soufrés, incendies de forêt, mais <b>pas de lave</b> hors de l'Enclos.</li></ul></div>
+      <div class="br cons"><h3>🔴 Volcan EXPLOSIF</h3><ul>
+        <li>Zone de <b>rapprochement</b> des plaques.</li>
+        <li><b>Explosions</b>, cendres, gaz, <b>nuées ardentes</b>, <b>dôme</b> : très <b>dangereux</b>.</li>
+        <li>Exemples : la <b>montagne Pelée</b> (<b>Martinique</b>) : le 8 mai 1902, nuée ardente à ~1000 °C, ville détruite en 1 minute, <b>26 000 morts</b>, 1 survivant. La <b>Soufrière</b> de <b>Montserrat</b>.</li></ul></div>
+      <div class="br def" style="grid-column:1/-1"><h3>🔵 Le vocabulaire</h3>
+        <table class="mini"><tr><th>Mot</th><th>Définition</th></tr>
+        <tr><td><b>Magma</b></td><td>Roches fondues sous terre.</td></tr>
+        <tr><td><b>Lave</b></td><td>Le magma <b>sorti</b> du volcan.</td></tr>
+        <tr><td><b>Chambre magmatique</b></td><td>Grande « poche » où le magma est stocké sous le volcan.</td></tr>
+        <tr><td><b>Cheminée</b></td><td>Le « tuyau » par où le magma monte.</td></tr>
+        <tr><td><b>Cratère</b></td><td>L'ouverture au sommet, par où sortent lave, gaz et cendres.</td></tr>
+        <tr><td><b>Cône</b></td><td>La montagne formée par l'empilement des dépôts.</td></tr>
+        <tr><td><b>Coulée volcanique</b></td><td>Rivière de lave qui descend les pentes (<b>effusif</b>).</td></tr>
+        <tr><td><b>Dôme</b></td><td>Bouchon de lave épaisse qui se forme dans le cratère (<b>explosif</b>).</td></tr>
+        <tr><td><b>Nuée ardente</b></td><td>Nuage brûlant de gaz, cendres et poussières qui dévale la pente (<b>explosif</b>).</td></tr></table>
+        <div class="tip">⚠️ Ces définitions viennent de mes connaissances générales (je n'ai pas vu ta <b>feuille de vocabulaire</b>). Compare avec elle.</div></div>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="num">CARTE 5 · INCONVÉNIENTS ET AVANTAGES (p. 31 et 33)</div>
+    <div class="center">Pourquoi vivre près d'un volcan ???</div>
+    <div class="branches">
+      <div class="br cons"><h3>🔴 Les dangers</h3><ul>
+        <li>🔥 <b>Coulées de lave</b> : détruisent maisons et routes.</li>
+        <li>☁️ <b>Cendres</b> et projections : toits écrasés, cultures recouvertes.</li>
+        <li>💨 <b>Nuées ardentes</b> et <b>gaz toxiques</b> : très mortels.</li>
+        <li>🌍 <b>Séismes</b> qui accompagnent l'éruption.</li></ul></div>
+      <div class="br ex"><h3>🟢 Les avantages</h3><ul>
+        <li>🌱 <b>Sol très fertile</b> (cendres et laves se transforment en terre riche) → agriculture.</li>
+        <li>♨️ <b>Énergie géothermique</b> et sources chaudes.</li>
+        <li>📸 <b>Tourisme</b> (volcans, paysages).</li>
+        <li>⛏️ <b>Matériaux</b> utiles (pierres de construction, soufre…).</li></ul></div>
+    </div>
+    <div class="tip">⚠️ Ces listes sont <b>générales</b> : tes documents 20-26 et 29-43 donnaient les exemples précis. Ajoute-les ici quand tu les as sous les yeux.</div>
+  </div>
+
+  <div class="map">
+    <div class="num">CARTE 6 · PEUT-ON PRÉVOIR UNE ÉRUPTION ? (p. 34)</div>
+    <div class="center">Pinatubo (Philippines, 1991) : une éruption annoncée</div>
+    <div class="chain">
+      <span class="c-cons">2 avril : <b>explosions</b> près du sommet</span><i>→</i>
+      <span class="c-def"><b>Volcanologues</b> philippins + américains surveillent</span><i>→</i>
+      <span class="c-cause"><b>7 stations sismiques</b> (29 avril et 16 mai) reliées par radio à un <b>observatoire</b></span><i>→</i>
+      <span class="c-sol">Messages <b>clairs</b> + <b>niveau d'alerte</b> → <b>évacuation</b> progressive</span><i>→</i>
+      <span class="c-ex">15 juin : explosion <b>cataclysmique</b>, mais seulement <b>811 morts</b> (région d'un million de personnes)</span>
+    </div>
+    <div class="branches">
+      <div class="br sol"><h3>🟣 Surveiller depuis l'espace : ERS-2</h3><ul>
+        <li><b>ERS-2</b> = un <b>satellite</b> qui prend des <b>images radar</b> à haute résolution.</li>
+        <li>Il repère le <b>bombement</b> du cône volcanique, qui précède souvent l'éruption (exemple : le <b>Vésuve</b>, Naples).</li>
+        <li>Il met tout le monde « sur un pied d'<b>égalité</b> » : même les pays <b>pauvres</b> et les régions d'accès <b>difficile</b> peuvent être surveillés.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="map" style="border:3px solid #1d3557">
+    <div class="num">CARTE 7 · LA SYNTHÈSE : VALLÉES ET VOLCANS (p. 35)</div>
+    <div class="center">Vivre dangereusement ? Les vallées et les volcans</div>
+    <div class="branches">
+      <div class="br def"><h3>🔵 Pourquoi l'homme s'installe</h3><ul>
+        <li>L'<b>explosion démographique</b>, les <b>progrès techniques</b> et les <b>intérêts économiques</b> poussent l'homme à exploiter <b>tous</b> les milieux, même les <b>milieux à risque</b>.</li></ul></div>
+      <div class="br ex"><h3>🟢 Près des cours d'eau / vallées</h3><ul>
+        <li>Sol fertile (limon), eau, transport, industrie, énergie.</li>
+        <li>L'homme <b>aménage</b> : barrages, digues… pour gérer l'<b>excès ou le manque d'eau</b>, assécher des terres pour cultiver et bâtir.</li>
+        <li>Risque : l'<b>inondation</b>.</li></ul></div>
+      <div class="br cause"><h3>🟠 Près des volcans</h3><ul>
+        <li>Sol fertile, énergie, tourisme, matériaux.</li>
+        <li>Risque : l'<b>éruption</b> (lave, nuées ardentes, gaz).</li>
+        <li>Parade : <b>surveiller</b> (stations, radar), <b>alerter</b>, <b>évacuer</b>.</li></ul></div>
+      <div class="br sol"><h3>⚖️ Conclusion</h3><ul>
+        <li>L'homme s'installe <b>malgré les risques</b> parce que les <b>avantages</b> sont grands. Il essaie de <b>prévoir</b> et de <b>se protéger</b>, mais le risque ne disparaît jamais complètement.</li></ul></div>
+    </div>
+    <div class="chain">
+      <span class="c-def">Milieu naturel</span><i>→</i><span class="c-sol">l'homme aménage</span><i>→</i><span class="c-ex">espace géographique</span><i>→</i><span class="c-cons">risques (inondation, éruption)</span><i>→</i><span class="c-sol">prévoir et protéger</span>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="methode">
+  <h2>🧭 Ma méthode pour répondre</h2>
+  <div class="steps4">
+    <div class="s4 s1"><div class="sn">1</div><b>JE LIS</b><span>J'entoure le <b>verbe</b> (Cite, Explique, Compare…). <b>Singulier ou pluriel ?</b> Je <b>compte les parties</b> de la question.</span></div>
+    <div class="s4 s2"><div class="sn">2</div><b>JE RELIE</b><span>Quel <b>mot du cours</b> ? (effusif, explosif, plaque, magma, cratère…)</span></div>
+    <div class="s4 s3"><div class="sn">3</div><b>JE CHERCHE</b><span>L'<b>indice dans le document</b> : je <b>souligne</b> (comme la prof : « souligne en vert »).</span></div>
+    <div class="s4 s4b"><div class="sn">4</div><b>J'ÉCRIS</b><span>Phrase complète : <b>indice + « donc » + conséquence</b>. Je relis : ai-je tout répondu ?</span></div>
+  </div>
+  <h2>🔑 Tableau comparatif : comment le remplir</h2>
+  <div class="rule">Quand on dit « <b>Compare sous forme d'un tableau</b> », je fais <b>deux colonnes</b> et les <b>mêmes lignes</b> pour chaque volcan :<br>
+  <table class="mini"><tr><th>Ligne</th><th>Volcan effusif (Piton de la Fournaise)</th><th>Volcan explosif (Montagne Pelée / Soufrière)</th></tr>
+  <tr><td>Où ?</td><td>Zone d'<b>écartement</b> des plaques</td><td>Zone de <b>rapprochement</b></td></tr>
+  <tr><td>Ce qui sort</td><td>Lave qui <b>coule</b>, fontaines de lave</td><td>Cendres, gaz, <b>nuée ardente</b>, explosion</td></tr>
+  <tr><td>Danger</td><td>Plus <b>faible</b> (lave lente, gaz, incendies)</td><td>Très <b>élevé</b> (morts en minutes)</td></tr></table></div>
+  <h2>🚩 Mes pièges (à relire avant chaque question)</h2>
+  <ul class="check">
+    <li>❌ « <b>Combien</b> de raisons / <b>deux</b> avantages » → je compte, je numérote 1) 2).</li>
+    <li>❌ Définition = <b>l'endroit / la quantité / l'espace…</b> (un nom), pas une cause.</li>
+    <li>❌ « Lis le document » → la réponse est <b>dans le document</b> : je <b>souligne</b>, puis je recopie l'indice <b>+ donc + la conséquence</b>.</li>
+    <li>❌ Je n'oublie pas de répondre à <b>toutes</b> les parties (type de volcan <b>+</b> justification).</li>
+    <li>❌ Je ne laisse <b>aucune case vide</b> : même une phrase courte vaut des points.</li>
+  </ul>
+</section>
+
+<section class="view" id="exos">
+  <div class="progress"><small id="ptxt"></small><div class="bar"><div id="pbar"></div></div></div>
+  <div class="tip">Réponds d'abord <b>seul</b> sur une feuille, puis clique « Voir la réponse ». Coche ✅ quand c'est juste.</div>
+  <div id="exList"></div>
+</section>
+
+<section class="view" id="guide">
+  <div class="progress"><small id="gtxt"></small><div class="bar"><div id="gbar"></div></div></div>
+  <div class="tip">Pour chaque document, remplis les <b>4 cases</b> de la méthode, puis clique « Voir la correction » et compare. <i>(Documents inventés pour s'entraîner.)</i></div>
+  <div id="gList"></div>
+</section>
+
+<section class="view" id="check">
+  <h2>✅ Je suis prêt si je sais…</h2>
+  <ul class="check" id="checkList"></ul>
+  <div class="tip">🍽️ Remédiation pendant le temps de midi : demande à ta prof le <b>vocabulaire</b> et les <b>documents 20 à 43</b>.</div>
+</section>
+</main>
+<footer><a href="index.html">⬅️ Retour à mes exercices</a> · <a href="geo-vallees.html">⬅️ Partie 2 : les vallées</a> · <a href="geo-volcans-imprimer.pdf">🖨️ Version à imprimer (PDF)</a><br>Résumé et exercices basés sur le cours de géographie 2<sup>e</sup> (Mme Moujtahid), p. 29-35</footer>
+
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id===b.dataset.v));
+  window.scrollTo(0,0);
+});
+
+/* ---------- dessins ---------- */
+function earth(){
+  return `<svg viewBox="0 0 640 340" width="100%" style="max-width:600px;display:block;margin:auto">
+  <g transform="translate(90,0)"><circle cx="220" cy="170" r="150" fill="#8cc0ee"/>
+  <circle cx="220" cy="170" r="140" fill="#f6a640"/>
+  <circle cx="220" cy="170" r="82" fill="#e0453a"/>
+  <circle cx="220" cy="170" r="34" fill="#8b8f9c"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".8"><path d="M150 90 C180 70 240 70 270 90" marker-end="url(#a1)"/><path d="M300 120 C320 150 320 190 300 220"/><path d="M150 250 C180 270 240 270 270 250"/><path d="M140 120 C120 150 120 190 140 220"/></g>
+  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#fff"/></marker></defs>
+  <g font-size="14" font-weight="800" fill="#1d3557">
+  <text x="6" y="30">ÉCORCE (peau)</text><line x1="100" y1="27" x2="150" y2="62" stroke="#1d3557"/>
+  <text x="400" y="40">MANTEAU (chair)</text><line x1="440" y1="46" x2="370" y2="90" stroke="#1d3557"/>
+  <text x="400" y="300">NOYAU LIQUIDE</text><line x1="440" y1="288" x2="300" y2="200" stroke="#1d3557"/>
+  <text x="6" y="300">NOYAU SOLIDE</text><line x1="70" y1="288" x2="250" y2="185" stroke="#1d3557"/>
+  </g><text x="310" y="68" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">courants de convection ↺</text></g></svg>`;
+}
+function cone(o){ // o:{type:'ex'|'ef', labels:'names'|'nums'|'none'}
+  const ex=o.type==='ex';
+  const poly= ex ? '10,250 130,250 190,110 215,100 240,110 300,250 430,250 430,300 10,300' : '10,250 160,250 260,150 280,145 300,150 420,250 430,250 430,300 10,300';
+  let s=`<svg viewBox="0 0 440 320" width="100%" style="max-width:460px;display:block;margin:auto"><rect width="440" height="320" fill="#f6f2e6"/>
+  <polygon points="${poly}" fill="#a9825c"/>
+  <polygon points="${ex?'205,250 208,110 222,110 225,250':'265,250 268,150 292,150 295,250'}" fill="#e0453a"/>
+  <ellipse cx="${ex?215:280}" cy="290" rx="62" ry="22" fill="#e0453a"/>`;
+  if(ex) s+=`<g fill="#8a8f9c" opacity=".85"><circle cx="215" cy="70" r="30"/><circle cx="185" cy="55" r="24"/><circle cx="250" cy="52" r="26"/><circle cx="215" cy="30" r="22"/></g><ellipse cx="215" cy="104" rx="22" ry="9" fill="#7a4a2a"/><path d="M225 110 L300 250" stroke="#333" stroke-width="7" opacity=".6"/>`;
+  else s+=`<path d="M290 148 C330 180 340 230 380 250" stroke="#ff7a1a" stroke-width="9" fill="none"/><path d="M270 150 C240 190 230 230 190 250" stroke="#ff7a1a" stroke-width="9" fill="none"/>`;
+  const T=o.labels==='names'?{cr:'cratère',ch:'cheminée',cm:'chambre magmatique',co:'cône',ma:'magma',x:ex?'nuée ardente':'coulée volcanique',d:ex?'dôme':'',g:'gaz / cendres'}:o.labels==='nums'?{cr:'1',ch:'2',cm:'3',co:'4',ma:'5',x:'6',d:'7',g:''}:null;
+  if(T){ const L=(x,y,t,a)=>t?`<text x="${x}" y="${y}" font-size="15" font-weight="800" fill="#1d3557" text-anchor="${a||'start'}">${t}</text>`:'';
+   s+= L(ex?250:310,ex?122:140,T.cr)+L(ex?232:300,200,T.ch)+L(ex?150:215,296,T.cm)+L(ex?120:90,225,T.co)+L(ex?232:300,270,T.ma);
+   if(ex) s+=(T.g?L(260,60,T.g):'')+L(310,225,T.x)+L(100,100,T.d)+'<line x1="140" y1="97" x2="204" y2="105" stroke="#1d3557"/>';
+   else s+=L(330,215,T.x); }
+  return s+'</svg>';
+}
+function plates(){
+  return `<svg viewBox="0 0 700 220" width="100%">
+  <text x="170" y="18" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6fd6">ÉCARTEMENT → volcan EFFUSIF</text>
+  <text x="520" y="18" text-anchor="middle" font-size="15" font-weight="800" fill="#d3344a">RAPPROCHEMENT → volcan EXPLOSIF</text>
+  <rect x="10" y="60" width="150" height="40" fill="#a9825c"/><rect x="180" y="60" width="150" height="40" fill="#a9825c"/>
+  <rect x="10" y="100" width="320" height="100" fill="#f6a640"/><path d="M165 200 L165 80" stroke="#e0453a" stroke-width="14"/>
+  <path d="M150 50 L60 50" stroke="#1d3557" stroke-width="4" marker-end="url(#ar9)"/><path d="M190 50 L280 50" stroke="#1d3557" stroke-width="4" marker-end="url(#ar9)"/>
+  <rect x="370" y="60" width="150" height="40" fill="#a9825c"/><polygon points="520,60 690,60 690,100 520,100" fill="#a9825c"/>
+  <polygon points="370,100 690,100 690,200 370,200" fill="#f6a640"/><polygon points="420,100 520,100 600,200 540,200" fill="#8a6d4a"/>
+  <path d="M460 50 L520 50" stroke="#1d3557" stroke-width="4" marker-end="url(#ar9)"/><path d="M690 50 L600 50" stroke="#1d3557" stroke-width="4" marker-end="url(#ar9)"/>
+  <polygon points="545,60 575,30 605,60" fill="#7a4a2a"/><path d="M575 60 L575 150" stroke="#e0453a" stroke-width="10"/>
+  <defs><marker id="ar9" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#1d3557"/></marker></defs>
+  <text x="165" y="215" text-anchor="middle" font-size="12" fill="#5d6473">les plaques s'éloignent, le magma monte</text>
+  <text x="520" y="215" text-anchor="middle" font-size="12" fill="#5d6473">une plaque passe sous l'autre</text></svg>`;
+}
+function v3(){
+  const st=(x,n,t,extra)=>`<g transform="translate(${x},0)"><text x="70" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="#1d3557">${n}. ${t}</text>
+  <polygon points="0,140 40,140 70,${extra.h} 100,140 140,140 140,190 0,190" fill="#a9825c"/>${extra.s}</g>`;
+  return `<svg viewBox="0 0 450 200" width="100%" style="max-width:560px;display:block;margin:auto"><rect width="450" height="200" fill="#f6f2e6"/>
+  ${st(5,1,'magma',{h:120,s:'<ellipse cx="70" cy="175" rx="40" ry="12" fill="#e0453a"/>'})}
+  ${st(155,2,'il monte',{h:110,s:'<ellipse cx="70" cy="175" rx="40" ry="12" fill="#e0453a"/><rect x="66" y="115" width="8" height="60" fill="#e0453a"/>'})}
+  ${st(305,3,'éruption',{h:90,s:'<ellipse cx="70" cy="175" rx="40" ry="12" fill="#e0453a"/><rect x="66" y="92" width="8" height="83" fill="#e0453a"/><g fill="#8a8f9c"><circle cx="70" cy="70" r="14"/><circle cx="55" cy="58" r="11"/><circle cx="86" cy="58" r="11"/></g>'})}
+  </svg>`;
+}
+document.getElementById('earth').innerHTML=earth();
+document.getElementById('plates').innerHTML=plates();
+document.getElementById('v3').innerHTML=v3();
+
+const T=h=>()=>`<div class="tip" style="background:#fff">${h}</div>`;
+
+/* ---------- exercices ---------- */
+const EX=[
+ {t:'th',titre:`A. Les mots du cours`,qs:[
+  [`Compare la Terre à une pêche : à quoi correspondent l'écorce, le manteau et le noyau ?`,`<b>Écorce</b> = la <b>peau</b>. <b>Manteau</b> = la <b>chair</b>. <b>Noyau</b> (liquide + solide) = le <b>noyau</b> de la pêche.`],
+  [`Qu'est-ce que la dérive des continents ?`,`Le <b>déplacement très lent</b> des continents (portés par les <b>plaques tectoniques</b>) : il y a 340 millions d'années ils étaient réunis, puis ils se sont séparés.`],
+  [`La dérive des continents existe-t-elle toujours aujourd'hui ? Explique.`,`<b>Oui.</b> Les plaques bougent encore, poussées par les <b>courants de convection</b> du manteau. Elle continuera (le document montre la Terre dans 50 millions d'années).`],
+  [`Quel lien peux-tu faire entre la dérive des continents et les tremblements de terre ?`,`Les plaques <b>frottent</b>, se <b>cognent</b> ou s'<b>écartent</b> : les roches se cassent et la terre <b>tremble</b>, surtout aux <b>limites des plaques</b>.`],
+  [`Quel lien peux-tu faire entre la dérive des continents et l'emplacement des volcans ?`,`Les volcans se trouvent surtout <b>aux limites des plaques</b>, là où elles s'<b>écartent</b> ou se <b>rapprochent</b>, car c'est là que le magma peut remonter.`],
+  [`Décris les 3 étapes de la formation d'un volcan.`,`1) Le <b>magma</b> s'accumule dans la <b>chambre magmatique</b>. 2) Il <b>monte</b> par la <b>cheminée</b>. 3) Il sort par le <b>cratère</b> (lave, cendres, gaz) ; les dépôts forment le <b>cône</b>.`],
+  [`Définis : magma, lave, cratère, cheminée.`,`<b>Magma</b> : roches fondues sous terre. <b>Lave</b> : magma sorti du volcan. <b>Cratère</b> : l'ouverture au sommet. <b>Cheminée</b> : le tuyau par où le magma monte.`],
+  [`Qu'est-ce qu'une nuée ardente ? Pour quel type de volcan ?`,`Un <b>nuage brûlant</b> de gaz, de cendres et de poussières (~1000 °C) qui dévale les pentes très vite. Volcan <b>explosif</b> (montagne Pelée, 1902).`],
+  [`Cite 3 dangers des volcans.`,`Coulées de lave, cendres/projections, nuées ardentes, gaz toxiques, séismes (3 au choix).`],
+  [`Cite 3 avantages des volcans.`,`Sol <b>fertile</b>, <b>énergie</b> géothermique, <b>tourisme</b>, matériaux (3 au choix).`],
+ ]},
+ {t:'pr',titre:`B. Effusif ou explosif ?`,qs:[
+  [`Où se forment les volcans <b>effusifs</b> ? Et les volcans <b>explosifs</b> ?`,`<b>Effusifs</b> : zones d'<b>écartement</b> des plaques. <b>Explosifs</b> : zones de <b>rapprochement</b> des plaques.`],
+  [`Dans un texte, la lave « <b>coule</b> » et forme de « <b>hautes fontaines</b> ». Effusif ou explosif ? Justifie.`,`<b>Effusif</b> : la lave <b>coule</b> (coulées, fontaines) au lieu d'exploser. Comme le Piton de la Fournaise.`],
+  [`Dans un texte, « un énorme nuage de <b>cendres</b> » sort après une « <b>explosion</b> ». Effusif ou explosif ? Justifie.`,`<b>Explosif</b> : il y a une <b>explosion</b> et un nuage de cendres. Comme la montagne Pelée.`],
+  [`Compare le Piton de la Fournaise et la Soufrière de Montserrat sous forme d'un tableau (2 lignes).`,`<table class="mini"><tr><th></th><th>Piton de la Fournaise</th><th>Soufrière (Montserrat)</th></tr><tr><td>Type</td><td>effusif (écartement)</td><td>explosif (rapprochement)</td></tr><tr><td>Danger</td><td>lave lente, gaz, incendies</td><td>explosions, nuées ardentes, très dangereux</td></tr></table>`],
+  [`Légende ce volcan explosif (mots : magma, cratère, cheminée, chambre magmatique, cône, dôme, nuée ardente).<div class="svgwrap" id="exv1"></div>`,`<div class="svgwrap" id="exv1b"></div>`],
+  [`Où se trouve la Montagne Pelée ? Que s'est-il passé le 8 mai 1902 ?`,`À la <b>Martinique</b>. Une <b>nuée ardente</b> (~1000 °C) détruit la ville en <b>1 minute</b> : <b>26 000 morts</b>, un survivant.`],
+  [`Où se trouve le Piton de la Fournaise ? Que s'est-il passé le 2 avril 2007 ?`,`Île de la <b>Réunion</b>. Une <b>fissure</b> à basse altitude a émis des <b>fontaines de lave</b> jusque dans l'océan ; gaz soufrés et incendies de forêt, mais la lave n'a pas atteint les villages.`],
+  [`Pourquoi dit-on qu'un volcan explosif est plus dangereux qu'un effusif ?`,`Il <b>explose sans prévenir</b> : nuées ardentes et cendres tuent très vite. Un volcan effusif laisse en général <b>le temps de partir</b>.`],
+ ]},
+ {t:'pr',titre:`C. Prévoir et se protéger`,qs:[
+  [`Quelles sont les étapes citées dans le texte sur le Pinatubo ?`,`1) <b>Explosions</b> le 2 avril 1991. 2) Les <b>volcanologues</b> arrivent. 3) Installation de <b>7 stations sismiques</b> et d'un <b>observatoire</b>. 4) <b>Messages clairs</b> et <b>niveau d'alerte</b>. 5) <b>Évacuation</b> progressive. 6) Explosion du <b>15 juin</b>.`],
+  [`Comment a-t-on pu limiter le nombre de victimes à 811 pour une région d'un million de personnes ?`,`En <b>surveillant</b> le volcan (stations sismiques), en <b>prévenant</b> clairement la population et en <b>évacuant</b> à temps.`],
+  [`Qu'est-ce que ERS-2 ? Comment surveille-t-il un volcan ?`,`Un <b>satellite</b>. Il prend des <b>images radar</b> et repère le <b>bombement</b> du volcan avant l'éruption.`],
+  [`Pourquoi ERS-2 met-il « tout le monde sur un pied d'égalité » ?`,`Même les <b>pays pauvres</b> et les régions <b>difficiles d'accès</b> peuvent surveiller leurs volcans depuis l'espace.`],
+  [`Peut-on prévoir une éruption ? Réponds en 2 phrases avec un exemple.`,`<b>En grande partie, oui</b> : on surveille avec des stations et des satellites et on donne l'alerte (Pinatubo 1991). Mais on ne sait pas toujours <b>quand</b> (Vésuve).`],
+ ]},
+ {t:'li',titre:`D. Relier vallées et volcans`,qs:[
+  [`Pourquoi l'homme s'installe-t-il près des vallées <b>et</b> près des volcans ? Donne 2 raisons communes.`,`<b>Sol fertile</b> (limon / cendres) et <b>énergie / économie</b>. Aussi : l'<b>explosion démographique</b> et les intérêts économiques.`],
+  [`Compare un danger de la vallée et un danger du volcan.`,`Vallée : la <b>crue / inondation</b> (l'eau déborde). Volcan : l'<b>éruption</b> (lave, nuées ardentes, gaz). Dans les deux cas, l'homme vit dans un <b>milieu à risque</b>.`],
+  [`Que fait l'homme pour se protéger dans chaque cas ?`,`Vallée : <b>digues, barrages, bassins de retenue</b>. Volcan : <b>surveiller, alerter, évacuer</b>.`],
+  [`« Un milieu, c'est naturel. Un espace, c'est modifié par l'homme. » Applique cette phrase à un volcan habité.`,`Le volcan est un <b>milieu naturel</b>. Avec les villages, les routes et les cultures sur ses pentes, il devient un <b>espace géographique</b>.`],
+  [`Question de synthèse : « Vivre dans une vallée ou près d'un volcan : vivre dangereusement ? » (4-5 phrases)`,`Exemple : L'homme s'installe dans les <b>vallées</b> et près des <b>volcans</b> car le sol est <b>fertile</b> et on y trouve de l'énergie et des ressources. Mais ce sont des <b>milieux à risque</b> : <b>inondations</b> (Wamme, Var) et <b>éruptions</b> (Pelée, Pinatubo). L'homme <b>aménage</b> (digues, barrages) et <b>surveille</b> (stations, ERS-2), mais le risque reste. Il s'y installe <b>malgré les risques</b> car les avantages sont grands.`],
+ ]},
+];
+const total=EX.reduce((n,b)=>n+b.qs.length,0);
+let doneSet=new Set(); try{doneSet=new Set(JSON.parse(localStorage.getItem('geoVolcDone')||'[]'));}catch(e){}
+function bar(){const n=doneSet.size;document.getElementById('pbar').style.width=(100*n/total)+'%';document.getElementById('ptxt').textContent=`${n} / ${total} exercices réussis`+(n===total?' 🎉 Bravo !':'');}
+let qn=0,html='';
+EX.forEach((b,bi)=>{const cls={th:'t-th',pr:'t-pr',li:'t-li'}[b.t],lab={th:'Théorie',pr:'Pratique',li:'Liens'}[b.t];
+ html+=`<div class="ex-block"><h3><span class="type ${cls}">${lab}</span>${b.titre}</h3>`;
+ b.qs.forEach((q,qi)=>{qn++;const id=`q${bi}_${qi}`;
+  html+=`<div class="qa"><div class="qn">${qn}. ${q[0]}</div><button class="show" data-id="${id}">👀 Voir la réponse</button>
+  <label class="done"><input type="checkbox" data-id="${id}" ${doneSet.has(id)?'checked':''}> Réussi ✅</label><div class="ans" id="a_${id}">${q[1]}</div></div>`;});
+ html+='</div>';});
+document.getElementById('exList').innerHTML=html;
+document.getElementById('exv1').innerHTML=cone({type:'ex',labels:'nums'})+`<p style="font-size:.9rem">1 = ?  2 = ?  3 = ?  4 = ?  5 = ?  6 = ?  7 = ?</p>`;
+document.getElementById('exv1b').innerHTML=cone({type:'ex',labels:'names'})+`<p style="font-size:.9rem">1 cratère · 2 cheminée · 3 chambre magmatique · 4 cône · 5 magma · 6 nuée ardente · 7 dôme</p>`;
+document.querySelectorAll('button.show').forEach(btn=>btn.onclick=()=>{const a=document.getElementById('a_'+btn.dataset.id);a.classList.toggle('on');btn.textContent=a.classList.contains('on')?'🙈 Cacher':'👀 Voir la réponse';});
+document.querySelectorAll('.qa input[type=checkbox]').forEach(c=>c.onchange=()=>{c.checked?doneSet.add(c.dataset.id):doneSet.delete(c.dataset.id);try{localStorage.setItem('geoVolcDone',JSON.stringify([...doneSet]));}catch(e){}bar();});
+bar();
+
+/* ---------- entraînement guidé ---------- */
+const GD=[
+ {titre:`Document 1 · Quel type de volcan ? (1)`,doc:T(`📰 <i>« Le mont Karuma s'est réveillé le matin. Des <b>fontaines de lave</b> jaillissent d'une fissure et de longues <b>coulées</b> descendent lentement vers la mer. Les habitants ont eu le temps de partir. Il n'y a eu aucune explosion. »</i>`),
+  q:`Volcan effusif ou explosif ? Souligne les indices et justifie.`,
+  c:[`« Effusif ou explosif » : <b>un</b> type + <b>justification</b> (indices du texte).`,`<b>Effusif</b> : lave qui coule ; <b>explosif</b> : explosion, cendres, nuée ardente.`,`« fontaines de lave », « coulées », « lentement », « aucune explosion ».`,`C'est un volcan <b>effusif</b> : la lave <b>coule</b> (fontaines, coulées lentes) et il n'y a <b>aucune explosion</b>. Il est situé dans une zone d'écartement des plaques, comme le Piton de la Fournaise.`]},
+ {titre:`Document 2 · Quel type de volcan ? (2)`,doc:T(`📰 <i>« Après un grand bruit, un énorme nuage de <b>cendres</b> noires monte à 10 km. Une <b>nuée ardente</b> dévale la pente et brûle le village en quelques minutes. Les gaz sont toxiques. »</i>`),
+  q:`Volcan effusif ou explosif ? Justifie, puis dis dans quelle zone des plaques il se trouve probablement.`,
+  c:[`2 parties : <b>type + justification</b> ET <b>zone</b>.`,`<b>Explosif</b> ↔ zone de <b>rapprochement</b> des plaques.`,`« grand bruit », « nuage de cendres », « nuée ardente ».`,`Volcan <b>explosif</b> : explosion, nuage de cendres et <b>nuée ardente</b>. Il se trouve probablement dans une zone de <b>rapprochement</b> des plaques, comme la montagne Pelée.`]},
+ {titre:`Document 3 · Deux volcans à comparer`,doc:T(`<table class="mini"><tr><th></th><th>Volcan A</th><th>Volcan B</th></tr><tr><td>Éruption</td><td>Lave rouge qui coule pendant 3 semaines</td><td>Explosion de 10 minutes puis nuage de cendres</td></tr><tr><td>Morts</td><td>0</td><td>2 000</td></tr><tr><td>Plaques</td><td>Elles s'écartent</td><td>Elles se rapprochent</td></tr></table>`),
+  q:`Compare les deux volcans sous forme d'un tableau (type, danger). Lequel est le plus dangereux ?`,
+  c:[`« Compare » = points communs <b>et</b> différences. « Tableau » : 2 colonnes.`,`<b>Effusif</b> / <b>explosif</b>, <b>écartement</b> / <b>rapprochement</b>.`,`Lave qui coule ≠ explosion ; 0 mort ≠ 2 000.`,`A = <b>effusif</b> (écartement, lave qui coule, 0 mort). B = <b>explosif</b> (rapprochement, explosion et cendres, 2 000 morts). Point commun : ce sont deux volcans qui crachent du magma. Le plus dangereux est <b>B</b> (explosif).`]},
+ {titre:`Document 4 · Une éruption surveillée`,doc:T(`📰 <i>« Au mont Tiva, des petits séismes sont enregistrés par <b>5 stations</b> installées en mars. Un observatoire envoie un message clair : « niveau d'alerte orange ». Les villages sont évacués en deux jours. L'éruption a lieu une semaine après. Il n'y a aucun mort. »</i>`),
+  q:`a) Comment a-t-on évité des victimes ? b) Cite deux étapes de la surveillance.`,
+  c:[`2 questions : a) <b>1</b> explication, b) <b>deux</b> étapes.`,`<b>Surveiller</b>, <b>alerter</b>, <b>évacuer</b> (comme le Pinatubo).`,`« 5 stations », « niveau d'alerte orange », « évacués ».`,`a) On a <b>surveillé</b> le volcan, donné l'<b>alerte</b> et <b>évacué</b> à temps. b) 1) Installation de <b>5 stations</b> qui enregistrent les séismes. 2) Un observatoire envoie un <b>message clair</b> avec un <b>niveau d'alerte</b>.`]},
+ {titre:`Document 5 · Un village au pied du volcan`,doc:T(`📰 <i>« Les habitants de Soleira cultivent des vignes sur les pentes du volcan Pico, qui n'a pas explosé depuis 300 ans. Ils chauffent leurs maisons avec l'eau chaude du sous-sol, et des milliers de touristes viennent chaque année. »</i>`),
+  q:`Explique pourquoi ces habitants vivent près d'un volcan malgré les risques. Donne <b>trois</b> raisons.`,
+  c:[`« <b>trois</b> raisons » : je numérote 1) 2) 3).`,`<b>Avantages</b> : sol fertile, énergie géothermique, tourisme.`,`« vignes », « eau chaude du sous-sol », « touristes ».`,`1) Le sol est <b>fertile</b> : ils cultivent des vignes. 2) L'<b>énergie géothermique</b> : l'eau chaude chauffe les maisons. 3) Le <b>tourisme</b> apporte de l'argent. Ils s'installent malgré les risques parce que les avantages sont grands.`]},
+ {titre:`Document 6 · Vallée ou volcan ?`,doc:T(`<table class="mini"><tr><th>Danger</th><th>Zone</th></tr><tr><td>1. L'eau déborde et inonde la plaine.</td><td>?</td></tr><tr><td>2. Une nuée ardente dévale la pente.</td><td>?</td></tr><tr><td>3. Le béton empêche l'eau d'entrer dans le sol.</td><td>?</td></tr><tr><td>4. Des gaz toxiques sortent du cratère.</td><td>?</td></tr></table>`),
+  q:`Pour chaque danger, écris s'il concerne une <b>vallée</b> ou un <b>volcan</b>.`,
+  c:[`<b>4</b> réponses.`,`<b>Vallée</b> : crue, inondation, ruissellement. <b>Volcan</b> : lave, nuée ardente, gaz, cratère.`,`Mots-indices : « l'eau », « nuée ardente », « béton », « cratère ».`,`1 = <b>vallée</b> (inondation). 2 = <b>volcan</b> (nuée ardente). 3 = <b>vallée</b> (ruissellement, béton). 4 = <b>volcan</b> (cratère, gaz).`]},
+ {titre:`Document 7 · Trouve l'erreur (1)`,doc:T(`Question : <b>Cite deux avantages</b> des volcans.<br>Réponse d'un élève : <i>« Le sol est fertile. »</i>`),
+  q:`Qu'est-ce qui ne va pas ? Corrige.`,c:[`Je relis : « <b>deux</b> avantages ».`,`Sol fertile, énergie, tourisme, matériaux.`,`L'élève n'en donne qu'<b>un</b>.`,`Il manque un avantage. Correct : 1) le sol est <b>fertile</b> ; 2) l'<b>énergie géothermique</b> (ou le tourisme).`]},
+ {titre:`Document 8 · Trouve l'erreur (2)`,doc:T(`Question : <b>Où</b> se trouve le Piton de la Fournaise ?<br>Réponse d'un élève : <i>« C'est un volcan effusif. »</i>`),
+  q:`Qu'est-ce qui ne va pas ? Corrige.`,c:[`« <b>Où</b> » demande un <b>lieu</b>.`,`Piton de la Fournaise = île de la Réunion.`,`L'élève répond le <b>type</b>, pas le lieu.`,`La question demande un <b>lieu</b> : le Piton de la Fournaise se trouve sur l'<b>île de la Réunion</b> (et c'est un volcan effusif).`]},
+ {titre:`Document 9 · Trouve l'erreur (3)`,doc:T(`Question : <b>Définis</b> la nuée ardente.<br>Réponse d'un élève : <i>« C'est dangereux parce qu'il y a beaucoup de morts. »</i>`),
+  q:`Qu'est-ce qui ne va pas ? Corrige.`,c:[`On demande une <b>définition</b>.`,`<b>Nuée ardente</b> = nuage brûlant de gaz, cendres et poussières.`,`L'élève donne une <b>conséquence</b>, pas une définition.`,`Une <b>nuée ardente</b> est un <b>nuage brûlant</b> de gaz, de cendres et de poussières qui dévale la pente d'un volcan explosif. (Les morts sont une <b>conséquence</b>.)`]},
+ {titre:`Document 10 · Un schéma à légender`,doc:()=>cone({type:'ef',labels:'nums'}),
+  q:`Ce volcan est-il effusif ou explosif ? Justifie. Puis nomme : 1 cratère, 2 cheminée, 3 chambre magmatique, 4 cône, 5 magma, 6 coulée volcanique.`,
+  c:[`2 parties : le <b>type</b> + la <b>légende</b> (6 éléments).`,`Pente douce + lave qui coule = effusif.`,`Pas de nuage de cendres ; une coulée sur la pente.`,`<b>Effusif</b> : pente douce, la lave coule, pas d'explosion. 1 = cratère, 2 = cheminée, 3 = chambre magmatique, 4 = cône, 5 = magma, 6 = coulée volcanique.`]},
+];
+const LAB=[`1. Je lis : verbe, combien d'idées ?`,`2. Je relie : quel mot du cours ?`,`3. Je cherche : quel indice dans le document ?`,`4. J'écris ma réponse (phrase complète)`];
+let gDone=new Set(); try{gDone=new Set(JSON.parse(localStorage.getItem('geoVolcG')||'[]'));}catch(e){}
+function gBar(){const n=gDone.size;document.getElementById('gbar').style.width=(100*n/GD.length)+'%';document.getElementById('gtxt').textContent=`${n} / ${GD.length} documents réussis`+(n===GD.length?' 🎉':'');}
+document.getElementById('gList').innerHTML=GD.map((g,i)=>`<div class="ex-block"><h3><span class="type t-pr">Pratique</span>${g.titre}</h3>
+ <div class="svgwrap">${g.doc()}</div><div class="qn" style="font-weight:800;margin:8px 0">❓ ${g.q}</div>
+ ${LAB.map((l,k)=>`<div class="stepbox s${k+1}b"><label>${l}</label><textarea rows="${k===3?3:1}"></textarea><div class="ans" id="g${i}_${k}">${g.c[k]}</div></div>`).join('')}
+ <button class="show gshow" data-i="${i}">👀 Voir la correction</button>
+ <label class="done" style="display:inline-flex;gap:6px;margin-left:10px"><input type="checkbox" class="gck" data-i="${i}" ${gDone.has(i)?'checked':''}> Réussi ✅</label></div>`).join('');
+document.querySelectorAll('.gshow').forEach(b=>b.onclick=()=>{const i=b.dataset.i;let on;for(let k=0;k<4;k++){const a=document.getElementById(`g${i}_${k}`);a.classList.toggle('on');on=a.classList.contains('on');}b.textContent=on?'🙈 Cacher la correction':'👀 Voir la correction';});
+document.querySelectorAll('.gck').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?gDone.add(i):gDone.delete(i);try{localStorage.setItem('geoVolcG',JSON.stringify([...gDone]));}catch(e){}gBar();});
+gBar();
+
+/* ---------- checklist ---------- */
+const CK=[
+ `décrire les couches de la Terre (écorce, manteau, noyau) avec la comparaison de la pêche`,
+ `expliquer la dérive des continents et son lien avec les séismes et les volcans`,
+ `décrire en 3 étapes la formation d'un volcan`,
+ `nommer les parties d'un volcan (cratère, cheminée, chambre magmatique, cône, dôme, coulée, nuée ardente)`,
+ `distinguer volcan effusif et explosif (zone des plaques, type d'éruption, danger)`,
+ `connaître 2 exemples : Piton de la Fournaise (Réunion) et montagne Pelée (Martinique) / Soufrière (Montserrat)`,
+ `citer les dangers et les avantages de vivre près d'un volcan`,
+ `expliquer comment on prévoit une éruption (Pinatubo, ERS-2)`,
+ `expliquer pourquoi l'homme s'installe dans des milieux à risque (vallées et volcans)`,
+ `comparer une vallée et un volcan (risque, aménagement, protection)`,
+ `appliquer ma méthode en 4 étapes sur un document que je n'ai jamais vu`,
+ `dessiner et légender un schéma de volcan avec des crayons de couleur`,
+];
+let ck=new Set(); try{ck=new Set(JSON.parse(localStorage.getItem('geoVolcCk')||'[]'));}catch(e){}
+document.getElementById('checkList').innerHTML=CK.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ck.has(i)?'checked':''}> ${t}</label></li>`).join('');
+document.querySelectorAll('#checkList input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?ck.add(i):ck.delete(i);try{localStorage.setItem('geoVolcCk',JSON.stringify([...ck]));}catch(e){}});
+</script>
+</body>
+</html>
